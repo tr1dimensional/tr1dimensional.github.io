@@ -1,0 +1,14 @@
+---
+title: Hades II
+developer:
+  - Supergiant Games
+publisher:
+  - Supergiant Games
+released: 2025
+completion:
+started: 2025-12-24
+cover: ./images/hades-ii.jpg
+platform: Steam
+rating:
+---
+Your review goes here.

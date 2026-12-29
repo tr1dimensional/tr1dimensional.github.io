@@ -1,0 +1,15 @@
+---
+title: PlateUp!
+developer:
+  - It's happening
+publisher:
+  - Yogscast Games
+  - Gamersky Games
+released: 2022
+completion:
+started: 2023-01-06
+cover: ./images/plateup.jpg
+platform: Steam
+rating:
+---
+Your review goes here.

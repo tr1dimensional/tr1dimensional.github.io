@@ -1,0 +1,15 @@
+---
+title: Wildfrost
+developer:
+  - Deadpan Games
+  - Gaziter
+publisher:
+  - Chucklefish
+released: 2023
+completion:
+started: 2025-03-23
+cover: ./images/wildfrost.jpg
+platform: Steam
+rating:
+---
+Your review goes here.

@@ -1,0 +1,14 @@
+---
+title: Hades
+developer:
+  - Supergiant Games
+publisher:
+  - Supergiant Games
+released: 2020
+completion:
+started: 2023-03-24
+cover: ./images/hades.jpg
+platform: Steam
+rating:
+---
+Your review goes here.

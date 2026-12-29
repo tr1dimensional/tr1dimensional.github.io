@@ -9,9 +9,10 @@ const games = defineCollection({
 	schema: ({ image }) =>
 		z.object({
 			title: z.string(),
-			developer: z.string().nullish(),
+			developer: z.union([z.string(), z.array(z.string())]).nullish(),
+			publisher: z.union([z.string(), z.array(z.string())]).nullish(),
 			released: z.number().nullish(),
-			completion: z.enum(['100%', 'completed']),
+			completion: z.enum(['100%', 'completed']).nullish(),
 			started: z.date(),
 			platform: z.string().nullish(),
 			rating: z.number().nullish(),
@@ -22,4 +23,5 @@ const games = defineCollection({
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
 	games,
+	
 };

@@ -1,4 +1,4 @@
-"""Download cover art from IGDB for any game note that doesn't have it yet.
+"""Download cover art from IGDB for any game note that has none, or only the placeholder.
 
 Run from the project folder:  python scripts/fetch_covers.py
 """
@@ -14,6 +14,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parent.parent
 GAMES = ROOT / "src" / "content" / "games"
 IMAGES = GAMES / "images"
+PLACEHOLDER = "placeholder.png"  # notes using this still get a real cover
 
 
 def load_credentials():
@@ -81,8 +82,10 @@ def main():
         properties, body = parts.groups()
 
         cover = re.search(r"^cover:[ \t]*(.*?)[ \t\r]*$", properties, re.M)
-        if cover and cover[1] and (GAMES / cover[1].strip("\"'")).is_file():
-            continue  # already has a cover
+        if cover and cover[1]:
+            current = GAMES / cover[1].strip("\"'")
+            if current.is_file() and current.name.lower() != PLACEHOLDER:
+                continue  # already has a real cover
 
         title_line = re.search(r"^title:[ \t]*(.*?)[ \t\r]*$", properties, re.M)
         title = title_line[1].strip("\"'") if title_line else note.stem

@@ -18,11 +18,11 @@ for (const game of Astro.props.games) {
 }
 
 const formatDate = (date: Date) =>
-	date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+	date.toLocaleDateString('en-GB', {month: 'long', timeZone: 'UTC' });
 ---
 
-<StarlightPage frontmatter={{ title: `Games of ${year}` }}>
-	<p><a href="/games/">← All years</a></p>
+<StarlightPage frontmatter={{ title: `${year} Video Games` }}>
+	<p><a href="/games/">← Back</a></p>
 
 	{entries.map(({ id, data, Content }) => (
 		<article>
@@ -30,11 +30,8 @@ const formatDate = (date: Date) =>
 			{data.cover && <Image src={data.cover} alt={`${data.title} cover`} width={240} />}
 			<p>
 				{[
-					data.completion === '100%' ? '100% complete' : 'Completed',
-					`Started ${formatDate(data.started)}`,
-					data.developer,
-					data.released,
-					data.platform,
+					data.completion && (data.completion === '100%' ? '100% complete' : 'Completed'),
+					`${formatDate(data.started)}`,
 					data.rating != null && `${data.rating}/10`,
 				].filter(Boolean).join(' · ')}
 			</p>

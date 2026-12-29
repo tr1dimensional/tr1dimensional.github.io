@@ -1,0 +1,14 @@
+---
+title: In Stars and Time
+developer:
+  - insertdisc5
+publisher:
+  - Armor Games Studios
+released: 2023
+completion:
+started: 2024-09-01
+cover: ./images/in-stars-and-time.jpg
+platform: Steam
+rating:
+---
+Your review goes here.

@@ -1,11 +1,14 @@
 ---
-title: "Hollow Knight"
-developer: Team Cherry
+title: Hollow Knight
+developer:
+  - Team Cherry
+publisher:
+  - Team Cherry
 released: 2017
 completion: 100%
-started: 2026-01-10
+started: 2021-12-20
 cover: ./images/hollow-knight.jpg
-platform:
+platform: Steam
 rating:
 ---
 

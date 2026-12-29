@@ -1,0 +1,14 @@
+---
+title: Nine Sols
+developer:
+  - RedCandleGames
+publisher:
+  - RedCandleGames
+released: 2024
+completion:
+started: 2026-06-21
+cover: ./images/nine-sols.jpg
+platform: Steam
+rating:
+---
+Your review goes here.

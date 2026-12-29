@@ -1,0 +1,14 @@
+---
+title: UNBEATABLE
+developer:
+  - D-CELL GAMES
+publisher:
+  - Playstack
+released: 2026
+completion:
+started: 2026-05-12
+cover: ./images/unbeatable.jpg
+platform: Steam
+rating:
+---
+Your review goes here.

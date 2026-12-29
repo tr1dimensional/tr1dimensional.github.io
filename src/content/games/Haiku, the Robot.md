@@ -1,0 +1,14 @@
+---
+title: Haiku, the Robot
+developer:
+  - Mister Morris Games
+publisher:
+  - Mister Morris Games
+released: 2022
+completion:
+started: 2023-06-25
+cover: ./images/haiku-the-robot.jpg
+platform: Steam
+rating:
+---
+Your review goes here.

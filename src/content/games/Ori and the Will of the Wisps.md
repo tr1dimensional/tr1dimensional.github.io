@@ -1,0 +1,14 @@
+---
+title: Ori and the Will of the Wisps
+developer:
+  - Moon Studios
+publisher:
+  - Xbox Game Studios
+released: 2020
+completion:
+started: 2023-01-20
+cover: ./images/ori-and-the-will-of-the-wisps.jpg
+platform: Steam
+rating:
+---
+Your review goes here.
