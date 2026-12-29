@@ -5,7 +5,7 @@ developer:
 publisher:
   - Xbox Game Studios
 released: 2016
-completion:
+completion: 100%
 started: 2023-01-06
 cover: ./images/ori-and-the-blind-forest-definitive-edition.jpg
 platform: Steam

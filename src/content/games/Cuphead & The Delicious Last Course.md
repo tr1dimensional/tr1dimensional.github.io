@@ -5,7 +5,7 @@ developer:
 publisher:
   - Studio MDHR Entertainment Inc.
 released: 2017
-completion:
+completion: 100%
 started: 2024-03-22
 cover: ./images/cuphead-the-delicious-last-course.jpg
 platform: Steam

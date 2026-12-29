@@ -11,5 +11,4 @@ cover: ./images/hollow-knight.jpg
 platform: Steam
 rating:
 ---
-
-Your review goes here.
+Test

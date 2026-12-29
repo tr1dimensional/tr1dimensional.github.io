@@ -5,7 +5,7 @@ developer:
 publisher:
   - Playstack
 released: 2026
-completion:
+completion: 100%
 started: 2026-05-12
 cover: ./images/unbeatable.jpg
 platform: Steam

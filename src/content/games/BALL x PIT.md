@@ -5,7 +5,7 @@ developer:
 publisher:
   - Devolver Digital
 released: 2025
-completion:
+completion: 100%
 started: 2026-10-13
 cover: ./images/ball-x-pit.jpg
 platform: Steam

@@ -6,7 +6,7 @@ publisher:
   - Yogscast Games
   - Gamersky Games
 released: 2022
-completion:
+completion: 100%
 started: 2023-01-06
 cover: ./images/plateup.jpg
 platform: Steam

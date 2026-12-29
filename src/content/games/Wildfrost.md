@@ -6,7 +6,7 @@ developer:
 publisher:
   - Chucklefish
 released: 2023
-completion:
+completion: 100%
 started: 2025-03-23
 cover: ./images/wildfrost.jpg
 platform: Steam

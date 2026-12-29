@@ -6,7 +6,7 @@ publisher:
   - Fireshine Games
   - Boltray Games
 released: 2026
-completion:
+completion: 100%
 started: 2026-07-22
 cover: ./images/denshattack.jpg
 platform: Steam

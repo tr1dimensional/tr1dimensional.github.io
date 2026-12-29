@@ -5,7 +5,7 @@ developer:
 publisher:
   - KOMODO
 released: 2016
-completion:
+completion: 100%
 started: 2023-05-04
 cover: ./images/oneshot.jpg
 platform: Steam

@@ -1,0 +1,108 @@
+---
+// Turns images on consecutive lines in a review into a slideshow
+---
+
+<script>
+	document.querySelectorAll('article p').forEach((paragraph) => {
+		const images = [...paragraph.querySelectorAll('img')];
+		// Only paragraphs holding two or more images and no other writing
+		const onlyImages =
+			[...paragraph.children].every((child) => child.matches('img, br')) &&
+			paragraph.textContent?.trim() === '';
+		if (images.length < 2 || !onlyImages) return;
+
+		const show = document.createElement('div');
+		show.className = 'slideshow not-content';
+
+		const track = document.createElement('div');
+		track.className = 'slides';
+		for (const image of images) {
+			const slide = document.createElement('figure');
+			slide.append(image);
+			if (image.alt) {
+				const caption = document.createElement('figcaption');
+				caption.textContent = image.alt;
+				slide.append(caption);
+			}
+			track.append(slide);
+		}
+
+		const current = () => Math.round(track.scrollLeft / track.clientWidth);
+		const goTo = (index: number) => {
+			const next = (index + images.length) % images.length;
+			track.scrollTo({ left: next * track.clientWidth, behavior: 'smooth' });
+		};
+
+		const controls = document.createElement('div');
+		controls.className = 'controls';
+		const counter = document.createElement('span');
+		counter.textContent = `1 / ${images.length}`;
+
+		const makeButton = (symbol: string, label: string, step: number) => {
+			const button = document.createElement('button');
+			button.type = 'button';
+			button.textContent = symbol;
+			button.setAttribute('aria-label', label);
+			button.addEventListener('click', () => goTo(current() + step));
+			return button;
+		};
+
+		controls.append(
+			makeButton('←', 'Previous image', -1),
+			counter,
+			makeButton('→', 'Next image', 1)
+		);
+
+		// Keeps the counter right when swiping as well as clicking
+		track.addEventListener('scroll', () => {
+			counter.textContent = `${current() + 1} / ${images.length}`;
+		});
+
+		show.append(track, controls);
+		paragraph.replaceWith(show);
+	});
+</script>
+
+<style is:global>
+	.slideshow {
+		max-width: 50rem;
+		margin-block: 1.5rem;
+	}
+	.slideshow .slides {
+		display: flex;
+		overflow-x: auto;
+		scroll-snap-type: x mandatory;
+		scrollbar-width: none;
+	}
+	.slideshow figure {
+		flex: 0 0 100%;
+		margin: 0;
+		scroll-snap-align: start;
+	}
+	.slideshow img {
+		display: block;
+		width: 100%;
+		height: auto;
+		aspect-ratio: 16 / 9;
+		object-fit: contain;
+	}
+	.slideshow figcaption {
+		text-align: center;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
+	}
+	.slideshow .controls {
+		display: flex;
+		justify-content: center;
+		align-items: center;
+		gap: 1rem;
+		margin-top: 0.5rem;
+	}
+	.slideshow button {
+		padding: 0.25rem 0.9rem;
+		border: 1px solid var(--sl-color-gray-5);
+		background: transparent;
+		color: var(--sl-color-text);
+		cursor: pointer;
+	}
+</style>

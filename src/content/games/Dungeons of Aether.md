@@ -6,7 +6,7 @@ developer:
 publisher:
   - Aether Studios
 released: 2023
-completion:
+completion: 100%
 started: 2024-10-11
 cover: ./images/dungeons-of-aether.jpg
 platform: Steam

@@ -5,7 +5,7 @@ developer:
 publisher:
   - Armor Games Studios
 released: 2023
-completion:
+completion: 100%
 started: 2024-09-01
 cover: ./images/in-stars-and-time.jpg
 platform: Steam

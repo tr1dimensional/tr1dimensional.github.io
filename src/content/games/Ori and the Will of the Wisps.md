@@ -5,7 +5,7 @@ developer:
 publisher:
   - Xbox Game Studios
 released: 2020
-completion:
+completion: 100%
 started: 2023-01-20
 cover: ./images/ori-and-the-will-of-the-wisps.jpg
 platform: Steam

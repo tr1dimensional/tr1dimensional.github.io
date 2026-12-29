@@ -5,7 +5,7 @@ developer:
 publisher:
   - Mister Morris Games
 released: 2022
-completion:
+completion: 100%
 started: 2023-06-25
 cover: ./images/haiku-the-robot.jpg
 platform: Steam

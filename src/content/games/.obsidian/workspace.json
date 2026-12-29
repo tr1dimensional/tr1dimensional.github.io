@@ -13,7 +13,7 @@
             "state": {
               "type": "markdown",
               "state": {
-                "file": "DELTARUNE Chapter 3+4.md",
+                "file": "Keep Talking and Nobody Explodes.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "DELTARUNE Chapter 3+4"
+              "title": "Keep Talking and Nobody Explodes"
             }
           }
         ]
@@ -58,8 +58,8 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "2022",
-                "matchingCase": false,
+                "query": "",
+                "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
                 "extraContext": false,
@@ -102,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "DELTARUNE Chapter 3+4.md",
+                "file": "Keep Talking and Nobody Explodes.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -121,7 +121,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "DELTARUNE Chapter 3+4.md",
+                "file": "Keep Talking and Nobody Explodes.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -164,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "DELTARUNE Chapter 3+4.md",
+                "file": "Keep Talking and Nobody Explodes.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -173,7 +173,8 @@
               "title": "Outline"
             }
           }
-        ]
+        ],
+        "currentTab": 4
       }
     ],
     "direction": "horizontal",
@@ -188,46 +189,49 @@
       "daily-notes:Open today's daily note": false,
       "templates:Insert template": false,
       "command-palette:Open command palette": false,
-      "bases:Create new base": false
+      "bases:Create new base": false,
+      "omnisearch:Omnisearch": false
     }
   },
   "active": "bef1d5fdf8f3d6b0",
   "lastOpenFiles": [
-    "Windswept.md",
-    "Stardew Valley.md",
+    "Haiku, the Robot.md",
+    "OneShot.md",
+    "Dungeons of Aether.md",
+    "Cuphead & The Delicious Last Course.md",
+    "Blasphemous.md",
+    "Denshattack!.md",
+    "Ori and the Blind Forest Definitive Edition.md",
+    "Ori and the Will of the Wisps.md",
+    "Wildfrost.md",
+    "BALL x PIT.md",
+    "Nine Sols.md",
+    "Just Shapes & Beats.md",
+    "In Stars and Time.md",
+    "UNBEATABLE.md",
+    "Cassette Beasts.md",
+    "Hi-Fi RUSH.md",
+    "PlateUp!.md",
+    "Hades II.md",
+    "Hades.md",
+    "Celeste.md",
+    "Slay the Spire.md",
+    "Cobalt Core.md",
+    "Hollow Knight Silksong Sea of Sorrow.md",
+    "Balatro.md",
+    "Hollow Knight.md",
+    "TUNIC.md",
+    "images/tunic.jpg",
+    "images/cobalt-core.jpg",
+    "images/hades.jpg",
+    "images/Unconfirmed 980995.crdownload",
     "images/stardew-valley.jpg",
-    "DELTARUNE Chapter 3+4.md",
     "images/deltarune-chapter-3+4.jpg",
     "images/deltarune.jpg",
     "images/wildfrost.jpg",
     "images/undertale.jpg",
-    "Nine Sols.md",
     "images/windswept.jpg",
     "images/slay-the-spire.jpg",
-    "images/rounds.jpg",
-    "images/rivals-of-aether-ii.jpg",
-    "images/portal.jpg",
-    "Hollow Knight.md",
-    "Wildfrost.md",
-    "Just Shapes & Beats.md",
-    "Rounds.md",
-    "Portal.md",
-    "Ro.md",
-    "Party Animals.md",
-    "Monster Hunter World.md",
-    "UNDERTALE.md",
-    "Keep Talking and Nobody Explodes.md",
-    "Cult of the Lamb.md",
-    "Haiku, the Robot.md",
-    "The Artisan of Glimmith.md",
-    "OneShot.md",
-    "Celeste.md",
-    "Hades II.md",
-    "Hades.md",
-    "Ori and the Will of the Wisps.md",
-    "Ori and the Blind Forest Definitive Edition.md",
-    "PlateUp!.md",
-    "Dungeons of Aether.md",
     "templates"
   ]
 }

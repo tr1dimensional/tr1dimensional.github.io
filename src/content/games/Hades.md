@@ -5,7 +5,7 @@ developer:
 publisher:
   - Supergiant Games
 released: 2020
-completion:
+completion: 100%
 started: 2023-03-24
 cover: ./images/hades.jpg
 platform: Steam

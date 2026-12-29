@@ -6,7 +6,7 @@ developer:
 publisher:
   - Maddy Makes Games Inc.
 released: 2018
-completion:
+completion: 100%
 started: 2023-05-25
 cover: ./images/celeste.jpg
 platform: Steam

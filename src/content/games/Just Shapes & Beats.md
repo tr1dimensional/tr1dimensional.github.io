@@ -5,7 +5,7 @@ developer:
 publisher:
   - Berzerk Studio
 released: 2017
-completion:
+completion: 100%
 started: 2021-08-12
 cover: ./images/just-shapes-beats.jpg
 platform: Steam

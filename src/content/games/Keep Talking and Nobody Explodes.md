@@ -5,7 +5,7 @@ developer:
 publisher:
   - Steel Crate Games
 released: 2015
-completion:
+completion: 100%
 started: 2023-07-07
 cover: ./images/keep-talking-and-nobody-explodes.jpg
 platform: Steam

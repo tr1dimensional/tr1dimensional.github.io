@@ -5,7 +5,7 @@ developer:
 publisher:
   - RedCandleGames
 released: 2024
-completion:
+completion: 100%
 started: 2026-06-21
 cover: ./images/nine-sols.jpg
 platform: Steam

@@ -23,6 +23,8 @@ const years = await getGamesByYear();
 			</a>
 		))}
 	</div>
+
+	<p>Capsule art sourced from <a href="https://www.igdb.com">IGDB.com</a></p>
 </StarlightPage>
 
 <style>
@@ -34,6 +36,7 @@ const years = await getGamesByYear();
 		display: grid;
 		grid-template-columns: repeat(2, minmax(0, 1fr));
 		gap: 1rem;
+		align-items: start;
 	}
 	.year {
 		display: block;
@@ -53,7 +56,7 @@ const years = await getGamesByYear();
 	}
 	.covers {
 		display: grid;
-		grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+		grid-template-columns: repeat(auto-fill, minmax(7rem, 1fr));
 		gap: 0.4rem;
 	}
 	.covers > :global(*) {
@@ -61,6 +64,7 @@ const years = await getGamesByYear();
 		height: auto;
 		aspect-ratio: 187:224;
 		object-fit: cover;
+		border-radius: 2.5%;
 	}
 	.no-cover {
 		display: grid;

@@ -5,7 +5,7 @@ developer:
 publisher:
   - KRAFTON, Inc.
 released: 2023
-completion:
+completion: 100%
 started: 2024-06-28
 cover: ./images/hi-fi-rush.jpg
 platform: Steam
