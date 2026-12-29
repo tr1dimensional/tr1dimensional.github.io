@@ -7,7 +7,7 @@ dist/
 node_modules/
 
 # game images
-src/games/images/
+src/content/games/images/
 
 # logs
 npm-debug.log*
