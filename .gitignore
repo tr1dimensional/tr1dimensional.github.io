@@ -19,3 +19,7 @@ pnpm-debug.log*
 
 # macOS-specific files
 .DS_Store
+
+# Obsidian Files
+src/content/games/.obsidian/
+.base
