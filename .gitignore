@@ -6,9 +6,6 @@ dist/
 # dependencies
 node_modules/
 
-# game images
-src/content/games/images/
-
 # logs
 npm-debug.log*
 yarn-debug.log*
