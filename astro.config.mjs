@@ -4,10 +4,11 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
+	site: "https://tr1dimensional.github.io",
 	integrations: [
 		starlight({
-			title: 'My Docs',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/withastro/starlight' }],
+			title: 'TriDimensional',
+			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tr1dimensional' }],
 			sidebar: [
 				{
 					label: 'Guides',
