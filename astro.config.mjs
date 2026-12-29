@@ -4,26 +4,17 @@ import starlight from '@astrojs/starlight';
 
 // https://astro.build/config
 export default defineConfig({
-	site: "https://tr1dimensional.github.io",
+	site: 'https://tr1dimensional.github.io',
 	integrations: [
 		starlight({
 			title: 'TriDimensional',
-			social: [{ icon: 'github', label: 'GitHub', href: 'https://github.com/tr1dimensional' }],
-			sidebar: [
-				{
-					label: 'Guides',
-					items: [
-						// Each item here is one entry in the navigation menu.
-						{ label: 'Example Guide', slug: 'guides/example' },
-					],
-				},
-				{
-					label: 'Reference',
-					items: [{ autogenerate: { directory: 'reference' } }],
-				},
-			],
+			// Removes the "On this page" contents list
+			tableOfContents: false,
+			// Removes the left sidebar
+			routeMiddleware: './src/routeData.ts',
+			// Replaces the standard header with our own
+			components: { Header: './src/components/Header.astro' },
+			customCss: ['computer-modern/cmu-sans-serif.css', './src/styles/custom.css'],
 		}),
 	],
 });
-
-// test

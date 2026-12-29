@@ -1,0 +1,70 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { Image } from 'astro:assets';
+import { getGamesByYear } from '../../lib/games';
+
+const years = await getGamesByYear();
+---
+
+<StarlightPage frontmatter={{ title: 'Game Log' }}>
+	<div class="years not-content">
+		{years.map(([year, games]) => (
+			<a class="year" href={`/games/${year}/`}>
+				<h2>{year}</h2>
+				<div class="covers">
+					{games.map(({ data }) =>
+						data.cover ? (
+							<Image src={data.cover} alt={data.title} width={320} />
+						) : (
+							<span class="no-cover">{data.title}</span>
+						)
+					)}
+				</div>
+			</a>
+		))}
+	</div>
+</StarlightPage>
+
+<style>
+	.years {
+		display: flex;
+		flex-direction: column;
+		gap: 1.5rem;
+	}
+	.year {
+		display: block;
+		padding: 1.25rem;
+		border: 1px solid var(--sl-color-gray-5);
+		border-radius: 0.75rem;
+		color: var(--sl-color-text);
+		text-decoration: none;
+	}
+	.year:hover,
+	.year:focus-visible {
+		border-color: var(--sl-color-text-accent);
+	}
+	h2 {
+		margin-bottom: 1rem;
+		font-size: var(--sl-text-3xl);
+		color: var(--sl-color-white);
+	}
+	.covers {
+		display: grid;
+		grid-template-columns: repeat(auto-fill, minmax(6.5rem, 1fr));
+		gap: 0.6rem;
+	}
+	.covers > :global(*) {
+		width: 100%;
+		height: auto;
+		aspect-ratio: 2 / 3;
+		object-fit: cover;
+		border-radius: 0.4rem;
+	}
+	.no-cover {
+		display: grid;
+		place-items: center;
+		padding: 0.5rem;
+		text-align: center;
+		background: var(--sl-color-gray-6);
+	}
+</style>

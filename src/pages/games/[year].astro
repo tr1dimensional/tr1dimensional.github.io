@@ -1,0 +1,44 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
+import { render } from 'astro:content';
+import { Image } from 'astro:assets';
+import { getGamesByYear } from '../../lib/games';
+
+// Creates one page for every year that has at least one game
+export async function getStaticPaths() {
+	const years = await getGamesByYear();
+	return years.map(([year, games]) => ({ params: { year: String(year) }, props: { games } }));
+}
+
+const { year } = Astro.params;
+const entries = [];
+for (const game of Astro.props.games) {
+	const { Content } = await render(game);
+	entries.push({ ...game, Content });
+}
+
+const formatDate = (date: Date) =>
+	date.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', timeZone: 'UTC' });
+---
+
+<StarlightPage frontmatter={{ title: `Games of ${year}` }}>
+	<p><a href="/games/">← All years</a></p>
+
+	{entries.map(({ id, data, Content }) => (
+		<article>
+			<h2 id={id}>{data.title}</h2>
+			{data.cover && <Image src={data.cover} alt={`${data.title} cover`} width={240} />}
+			<p>
+				{[
+					data.completion === '100%' ? '100% complete' : 'Completed',
+					`Started ${formatDate(data.started)}`,
+					data.developer,
+					data.released,
+					data.platform,
+					data.rating != null && `${data.rating}/10`,
+				].filter(Boolean).join(' · ')}
+			</p>
+			<Content />
+		</article>
+	))}
+</StarlightPage>
