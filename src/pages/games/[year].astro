@@ -2,8 +2,9 @@
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { render } from 'astro:content';
 import { Image } from 'astro:assets';
-import { getGamesByYear } from '../../lib/games';
+import { getGamesByYear, OLDEST_YEAR } from '../../lib/games';
 import Slideshows from '../../components/Slideshows.astro';
+import GameLinks from '../../components/GameLinks.astro';
 
 // Creates one page for every year that has at least one game
 export async function getStaticPaths() {
@@ -19,25 +20,76 @@ for (const game of Astro.props.games) {
 }
 
 const formatDate = (date: Date) =>
-	date.toLocaleDateString('en-GB', {month: 'long', timeZone: 'UTC' });
+	date.toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC' });
 ---
 
-<StarlightPage frontmatter={{ title: `${year} Video Games` }}>
+<StarlightPage frontmatter={{ title: Number(year) === OLDEST_YEAR ? `Video Games of ${year} and earlier` : `Thoughts About Games I Played During ${year}` }}>
+	
+	<nav class="covers not-content" aria-label="Games on this page">
+	{entries.map(({ id, data }) => (
+		<a href={`#${id}`} title={data.title}>
+			{data.cover ? (
+				<Image src={data.cover} alt={data.title} width={720} class={data.completion === '100%' ? 'full-completion' : undefined} />
+			) : (
+				<span class:list={['no-cover', { 'full-completion': data.completion === '100%' }]}>{data.title}</span>
+			)}
+		</a>
+	))}
+	</nav>
+
 	<p><a href="/games/">← Back</a></p>
+	<hr>
 
 	{entries.map(({ id, data, Content }) => (
 		<article>
 			<h2 id={id}>{data.title}</h2>
-			{data.cover && <Image src={data.cover} alt={`${data.title} cover`} width={240} />}
 			<p>
 				{[
 					data.completion && (data.completion === '100%' ? '100% complete' : 'Completed'),
-					`${formatDate(data.started)}`,
 					data.rating != null && `${data.rating}/10`,
 				].filter(Boolean).join(' · ')}
 			</p>
 			<Content />
 		</article>
+		<hr>
 	))}
 	<Slideshows />
+	<GameLinks />
 </StarlightPage>
+
+<style>
+	.covers {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.3rem;
+	margin-block: 1rem 2rem;
+	}
+	.covers a {
+		width: 7.5rem;
+	}
+	.covers a {
+		color: var(--sl-color-text);
+		text-decoration: none;
+	}
+	.covers :global(img),
+	.no-cover {
+		display: block;
+		width: 100%;
+		height: auto;
+		border-radius: 2.5%;
+		border: 2px solid var(--sl-color-gray-5);
+	}
+	.covers a:hover :global(img),
+	.covers a:hover .no-cover {
+		border-color: var(--sl-color-text-accent);
+	}
+	.no-cover {
+		display: grid;
+		place-items: center;
+		aspect-ratio: 264 / 374;
+		padding: 0.5rem;
+		text-align: center;
+		background: var(--sl-color-gray-6);
+	}
+</style>

@@ -7,10 +7,14 @@ publisher:
   - Edmund McMillen
   - Tyler Glaiel
 released: 2026
-completion:
+completion: progress
 started: 2026-02-01
 cover: ./images/mewgenics.jpg
 platform: Steam
 rating:
+order: 50
 ---
-Your review goes here.
+> [!collage]
+> ![](images/Mewgenics/Mewgenics1.jpg)
+
+[Still playing the game!]

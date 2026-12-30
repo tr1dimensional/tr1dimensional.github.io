@@ -1,16 +1,20 @@
 ---
-// Turns images on consecutive lines in a review into a slideshow
+// Builds collages and slideshows from the images in a review
 ---
 
 <script>
-	document.querySelectorAll('article p').forEach((paragraph) => {
-		const images = [...paragraph.querySelectorAll('img')];
-		// Only paragraphs holding two or more images and no other writing
-		const onlyImages =
-			[...paragraph.children].every((child) => child.matches('img, br')) &&
-			paragraph.textContent?.trim() === '';
-		if (images.length < 2 || !onlyImages) return;
+	const figureFor = (image: HTMLImageElement) => {
+		const figure = document.createElement('figure');
+		figure.append(image);
+		image.title = image.alt;
+		return figure;
+	};
 
+	// Width divided by height, used to size images within a collage
+	const ratio = (image: HTMLImageElement) =>
+		(Number(image.getAttribute('width')) || 16) / (Number(image.getAttribute('height')) || 9);
+
+	const makeSlideshow = (images: HTMLImageElement[]) => {
 		const show = document.createElement('div');
 		show.className = 'slideshow not-content';
 
@@ -59,13 +63,77 @@
 		});
 
 		show.append(track, controls);
-		paragraph.replaceWith(show);
+		return show;
+	};
+
+	// Each group of images is one row, and images in a row share the same height
+	const makeRows = (groups: HTMLImageElement[][]) => {
+		const collage = document.createElement('div');
+		collage.className = 'collage not-content';
+		for (const group of groups) {
+			const row = document.createElement('div');
+			row.className = 'row';
+			for (const image of group) {
+				const figure = figureFor(image);
+				figure.style.flex = `${ratio(image)} 1 0`;
+				row.append(figure);
+			}
+			collage.append(row);
+		}
+		return collage;
+	};
+
+	// The first image is large, with the others stacked beside it
+	const makeFeature = ([first, ...others]: HTMLImageElement[], side: string) => {
+		const collage = document.createElement('div');
+		collage.className = `collage feature ${side} not-content`;
+		const big = figureFor(first);
+		big.className = 'big';
+		big.style.flex = `${ratio(first)} 1 0`;
+		const stack = document.createElement('div');
+		stack.className = 'stack';
+		stack.style.flex = `${1 / others.reduce((sum, image) => sum + 1 / ratio(image), 0)} 1 0`;
+		stack.append(...others.map(figureFor));
+		collage.append(...(side === 'big-right' ? [stack, big] : [big, stack]));
+		return collage;
+	};
+
+	// Blocks labelled > [!collage] or > [!slideshow]
+	document.querySelectorAll('article blockquote').forEach((block) => {
+		const first = block.querySelector('p')?.firstChild;
+		const label = first?.textContent?.match(/^\s*\[!(collage|slideshow)\]([^\n]*)/i);
+		if (!first || !label) return;
+		first.textContent = first.textContent!.slice(label[0].length);
+
+		const groups = [...block.querySelectorAll('p')]
+			.map((paragraph) => [...paragraph.querySelectorAll('img')])
+			.filter((images) => images.length > 0);
+		const images = groups.flat();
+		if (images.length === 0) return;
+
+		const option = label[2].trim().toLowerCase();
+		if (label[1].toLowerCase() === 'slideshow') {
+			block.replaceWith(makeSlideshow(images));
+		} else if ((option === 'big-left' || option === 'big-right') && images.length > 1) {
+			block.replaceWith(makeFeature(images, option));
+		} else {
+			block.replaceWith(makeRows(groups));
+		}
+	});
+
+	// Images on consecutive lines, without a label, still become a slideshow
+	document.querySelectorAll('article p').forEach((paragraph) => {
+		const images = [...paragraph.querySelectorAll('img')];
+		const onlyImages =
+			[...paragraph.children].every((child) => child.matches('img, br')) &&
+			paragraph.textContent?.trim() === '';
+		if (images.length > 1 && onlyImages) paragraph.replaceWith(makeSlideshow(images));
 	});
 </script>
 
 <style is:global>
 	.slideshow {
-		max-width: 50rem;
+		// max-width: 50rem;
 		margin-block: 1.5rem;
 	}
 	.slideshow .slides {
@@ -104,5 +172,41 @@
 		background: transparent;
 		color: var(--sl-color-text);
 		cursor: pointer;
+	}
+	.collage {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		margin-block: 1.5rem;
+	}
+	.collage .row,
+	.collage.feature {
+		display: flex;
+		flex-direction: row;
+		gap: 0.5rem;
+	}
+	.collage figure {
+		margin: 0;
+		min-width: 0;
+	}
+	.collage img {
+		display: block;
+		width: 100%;
+		height: auto;
+	}
+	.collage .stack {
+		display: flex;
+		flex-direction: column;
+		gap: 0.5rem;
+		min-width: 0;
+	}
+	.collage .big {
+		position: relative;
+	}
+	.collage .big img {
+		position: absolute;
+		inset: 0;
+		height: 100%;
+		object-fit: cover;
 	}
 </style>

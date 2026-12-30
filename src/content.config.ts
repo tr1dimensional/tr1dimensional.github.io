@@ -12,16 +12,22 @@ const games = defineCollection({
 			developer: z.union([z.string(), z.array(z.string())]).nullish(),
 			publisher: z.union([z.string(), z.array(z.string())]).nullish(),
 			released: z.number().nullish(),
-			completion: z.enum(['100%', 'completed']).nullish(),
-			started: z.date(),
+			completion: z.enum(['100%', 'backlog', 'progress']).nullish(),
+			started: z.date().nullish(),
+			finished: z.number().nullish(),
+			order: z.number().nullish(),
 			platform: z.string().nullish(),
 			rating: z.number().nullish(),
 			cover: image().nullish(),
-		}),
+		})
+			.refine((data) => data.completion === 'backlog' || data.started, {
+			message: 'Add a started date, or set completion to backlog',
+			path: ['started'],
+	}),
 });
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
-	games,
+	games,	
 	
 };

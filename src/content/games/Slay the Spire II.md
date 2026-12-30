@@ -10,6 +10,7 @@ started: 2026-03-05
 cover: ./images/slay-the-spire-ii.jpg
 platform: Steam
 rating:
+order: 10
 ---
 
 Your review goes here.

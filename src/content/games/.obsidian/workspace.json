@@ -4,16 +4,16 @@
     "type": "split",
     "children": [
       {
-        "id": "c57ac1ef0b0398ca",
+        "id": "173332fa2534019a",
         "type": "tabs",
         "children": [
           {
-            "id": "bef1d5fdf8f3d6b0",
+            "id": "ec521c2ac8db7bae",
             "type": "leaf",
             "state": {
               "type": "markdown",
               "state": {
-                "file": "Keep Talking and Nobody Explodes.md",
+                "file": "Pokémon Mystery Dungeon Explorers of Sky.md",
                 "mode": "source",
                 "source": false,
                 "backlinks": null,
@@ -21,7 +21,7 @@
                 "inlineTitle": null
               },
               "icon": "lucide-file",
-              "title": "Keep Talking and Nobody Explodes"
+              "title": "Pokémon Mystery Dungeon Explorers of Sky"
             }
           }
         ]
@@ -58,7 +58,7 @@
             "state": {
               "type": "search",
               "state": {
-                "query": "",
+                "query": "[\"completion\"] back",
                 "matchingCase": true,
                 "explainSearch": false,
                 "collapseAll": false,
@@ -102,7 +102,7 @@
             "state": {
               "type": "backlink",
               "state": {
-                "file": "Keep Talking and Nobody Explodes.md",
+                "file": "Pokémon Mystery Dungeon Explorers of Sky.md",
                 "collapseAll": false,
                 "extraContext": false,
                 "sortOrder": "alphabetical",
@@ -121,7 +121,7 @@
             "state": {
               "type": "outgoing-link",
               "state": {
-                "file": "Keep Talking and Nobody Explodes.md",
+                "file": "Pokémon Mystery Dungeon Explorers of Sky.md",
                 "linksCollapsed": false,
                 "unlinkedCollapsed": true
               },
@@ -164,7 +164,7 @@
             "state": {
               "type": "outline",
               "state": {
-                "file": "Keep Talking and Nobody Explodes.md",
+                "file": "Pokémon Mystery Dungeon Explorers of Sky.md",
                 "followCursor": false,
                 "showSearch": false,
                 "searchQuery": ""
@@ -193,45 +193,53 @@
       "omnisearch:Omnisearch": false
     }
   },
-  "active": "bef1d5fdf8f3d6b0",
+  "active": "ec521c2ac8db7bae",
   "lastOpenFiles": [
-    "Haiku, the Robot.md",
-    "OneShot.md",
-    "Dungeons of Aether.md",
-    "Cuphead & The Delicious Last Course.md",
-    "Blasphemous.md",
-    "Denshattack!.md",
-    "Ori and the Blind Forest Definitive Edition.md",
-    "Ori and the Will of the Wisps.md",
-    "Wildfrost.md",
-    "BALL x PIT.md",
-    "Nine Sols.md",
-    "Just Shapes & Beats.md",
-    "In Stars and Time.md",
-    "UNBEATABLE.md",
-    "Cassette Beasts.md",
-    "Hi-Fi RUSH.md",
-    "PlateUp!.md",
-    "Hades II.md",
-    "Hades.md",
-    "Celeste.md",
-    "Slay the Spire.md",
-    "Cobalt Core.md",
+    "images/pok-mon-mystery-dungeon-explorers-of-sky.jpg",
+    "Baba is You.md",
+    "Pokémon Mystery Dungeon Explorers of Sky.md",
+    "bases/Video Games.base",
     "Hollow Knight Silksong Sea of Sorrow.md",
-    "Balatro.md",
+    "Cobalt Core.md",
+    "Hollow Knight Silksong.md",
     "Hollow Knight.md",
-    "TUNIC.md",
-    "images/tunic.jpg",
-    "images/cobalt-core.jpg",
-    "images/hades.jpg",
+    "images/Hollow Knight Silksong/SeaOfSorrowCompletion.png",
+    "images/Hollow Knight Silksong/Murglin.jpg",
+    "images/Hollow Knight Silksong/Merglin.jpg",
+    "images/Hollow Knight Silksong/DauntilusEscape.jpg",
+    "images/Hollow Knight Silksong/Unconfirmed 795293.crdownload",
+    "images/Hollow Knight Silksong/Fishing3.jpg",
+    "images/Hollow Knight Silksong/DrownedDepths.jpg",
+    "images/Hollow Knight Silksong/Fishing2.jpg",
+    "images/Hollow Knight Silksong/Plasmalax2.jpg",
+    "images/Hollow Knight Silksong/Plasmalax1.jpg",
+    "images/Hollow Knight Silksong/Fishing1.jpg",
+    "Hollow.md",
+    "Hi-Fi RUSH.md",
+    "images/Hollow Knight Silksong/Unconfirmed 259420.crdownload",
+    "images/Hollow Knight Silksong",
+    "images/New folder",
+    "Dark Souls III.md",
+    "Beastieball.md",
+    "Balatro.md",
+    "UNDERTALE.md",
+    "Hades.md",
+    "bases",
+    "Windswept.md",
+    "Portal 2.md",
+    "Mewgenics.md",
+    "images/Mewgenics",
+    "PEAK.md",
+    "images/PEAK",
+    "Rain World.md",
+    "OneShot.md",
+    "Spiritfarer.md",
+    "Slay the Spire II.md",
+    "Stardew Valley.md",
+    "Crypt of the NecroDancer.md",
+    "Nine Sols.md",
+    "Lone Fungus.md",
     "images/Unconfirmed 980995.crdownload",
-    "images/stardew-valley.jpg",
-    "images/deltarune-chapter-3+4.jpg",
-    "images/deltarune.jpg",
-    "images/wildfrost.jpg",
-    "images/undertale.jpg",
-    "images/windswept.jpg",
-    "images/slay-the-spire.jpg",
     "templates"
   ]
 }

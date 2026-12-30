@@ -1,3 +1,48 @@
+hr {
+	border: none;
+	background-color: currentColor;
+	height: 2px;
+}
+
 :root {
-	--sl-font: 'CMU Sans Serif';
+	/* Font */
+	--sl-font: 'Arial Nova', Arial;
+}
+
+body {
+	font-size: 1.125em; /* about 18px */
+}
+
+/* Colours in dark mode */
+:root[data-theme='dark'] {
+	--sl-color-text: #c2c4cc;        /* normal text */
+	--sl-color-white: #ffffff;       /* headings */
+	--sl-color-text-accent: #b3c7ff; /* links and highlights */
+	--sl-color-bg: #17181c;          /* page background */
+}
+
+/* Colours in light mode */
+:root[data-theme='light'] {
+	--sl-color-text: #000000;
+	--sl-color-white: #000000;
+	--sl-color-text-accent: #3b4cca;
+	--sl-color-bg: #ffffff;
+}
+
+/* Gold glow around 100% completed games */
+.covers .full-completion {
+	border-color: #f5c542 !important;
+	box-shadow: 0 0 4px 2px rgb(245 197 66 / 30%), 0 0 14px 4px rgb(245 197 66 / 14%);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	.covers .full-completion {
+		animation: glow-pulse 4.0s ease-in-out infinite alternate;
+	}
+}
+
+@keyframes glow-pulse {
+	to {
+		box-shadow: 0 0 7px 3px rgb(245 197 66 / 30%), 0 0 22px 7px rgb(245 197 66 / 17%);
+	}
 }
