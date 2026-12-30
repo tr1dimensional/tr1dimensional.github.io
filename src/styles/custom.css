@@ -31,7 +31,7 @@ body {
 
 /* Gold glow around 100% completed games */
 .covers .full-completion {
-	border-color: #f5c542 !important;
+	border-color: rgb(245 197 66 / 50%) !important;
 	box-shadow: 0 0 4px 2px rgb(245 197 66 / 30%), 0 0 14px 4px rgb(245 197 66 / 14%);
 }
 
