@@ -12,5 +12,6 @@ cover: ./images/rivals-of-aether-ii.jpg
 platform: Steam
 rating:
 order: 80
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

@@ -11,6 +11,6 @@ cover: ./images/the-artisan-of-glimmith.jpg
 platform: Steam
 rating:
 order: 70
+thoughts?: false
 ---
-
-Your review goes here.
+[Thoughts to be added]

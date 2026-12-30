@@ -11,6 +11,7 @@ cover: ./images/hollow-knight-silksong-sea-of-sorrow.jpg
 platform: Steam
 rating:
 order: 1
+thoughts?: true
 ---
 > [!collage] big-left
 > ![](images/Hollow%20Knight%20Silksong/DrownedDepths.jpg)

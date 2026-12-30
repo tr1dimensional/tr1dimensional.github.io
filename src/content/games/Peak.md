@@ -11,6 +11,7 @@ cover: ./images/peak.jpg
 platform: Steam
 rating:
 order: 130
+thoughts?: false
 ---
 > [!collage] big-left
 > ![test 123](images/PEAK/PEAKING2.jpg)

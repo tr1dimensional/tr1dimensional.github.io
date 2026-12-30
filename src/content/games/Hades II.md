@@ -11,5 +11,6 @@ cover: ./images/hades-ii.jpg
 platform: Steam
 rating:
 order: 10
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

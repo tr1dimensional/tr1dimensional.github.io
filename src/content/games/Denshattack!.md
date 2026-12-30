@@ -12,6 +12,6 @@ cover: ./images/denshattack.jpg
 platform: Steam
 rating:
 order: 15
+thoughts?: false
 ---
-
-Your review goes here.
+[Thoughts to be added]

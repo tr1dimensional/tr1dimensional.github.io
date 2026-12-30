@@ -12,6 +12,6 @@ cover: ./images/dreamcards.jpg
 platform: Steam
 rating:
 order: 140
+thoughts?: false
 ---
-
-Your review goes here.
+[Thoughts to be added]

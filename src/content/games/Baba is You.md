@@ -11,6 +11,6 @@ cover: ./images/baba-is-you.jpg
 platform: Steam
 rating:
 order: 110
+thoughts?: false
 ---
-
-Your review goes here.
+[Thoughts to be added]

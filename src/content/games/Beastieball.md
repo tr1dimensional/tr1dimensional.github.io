@@ -11,5 +11,6 @@ cover: ./images/beastieball.jpg
 platform: Steam
 rating:
 order: 0
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

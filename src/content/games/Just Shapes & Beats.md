@@ -11,6 +11,6 @@ cover: ./images/just-shapes-beats.jpg
 platform: Steam
 rating:
 order: 30
+thoughts?: false
 ---
-
-Your review goes here.
+[Thoughts to be added]

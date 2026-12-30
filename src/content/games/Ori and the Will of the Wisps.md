@@ -11,5 +11,6 @@ cover: ./images/ori-and-the-will-of-the-wisps.jpg
 platform: Steam
 rating:
 order: 10
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

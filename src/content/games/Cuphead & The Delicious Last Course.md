@@ -11,5 +11,6 @@ cover: ./images/cuphead-the-delicious-last-course.jpg
 platform: Steam
 rating:
 order: 20
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

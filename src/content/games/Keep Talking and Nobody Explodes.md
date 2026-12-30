@@ -11,5 +11,6 @@ cover: ./images/keep-talking-and-nobody-explodes.jpg
 platform: Steam
 rating:
 order: 100
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

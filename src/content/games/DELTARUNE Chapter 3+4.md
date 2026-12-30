@@ -11,5 +11,6 @@ cover: ./images/deltarune-chapter-3+4.jpg
 platform: Steam
 rating:
 order: 20
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

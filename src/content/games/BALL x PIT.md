@@ -11,6 +11,6 @@ cover: ./images/ball-x-pit.jpg
 platform: Steam
 rating:
 order: 100
+thoughts?: false
 ---
-
-Your review goes here.
+[Thoughts to be added]

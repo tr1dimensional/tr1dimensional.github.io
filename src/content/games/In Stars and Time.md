@@ -11,5 +11,6 @@ cover: ./images/in-stars-and-time.jpg
 platform: Steam
 rating:
 order: 35
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

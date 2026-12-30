@@ -12,5 +12,6 @@ cover: ./images/cobalt-core.jpg
 platform: Steam
 rating:
 order: 30
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

@@ -11,5 +11,6 @@ cover: ./images/cult-of-the-lamb.jpg
 platform: Steam
 rating:
 order: 60
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

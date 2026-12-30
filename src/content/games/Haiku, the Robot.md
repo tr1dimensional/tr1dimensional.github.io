@@ -11,5 +11,6 @@ cover: ./images/haiku-the-robot.jpg
 platform: Steam
 rating:
 order: 90
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

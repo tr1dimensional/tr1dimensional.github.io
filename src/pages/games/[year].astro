@@ -21,11 +21,17 @@ for (const game of Astro.props.games) {
 
 const formatDate = (date: Date) =>
 	date.toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC' });
+
+// Most covers allowed on one row
+const MAX_PER_ROW = 8;
+const rows = Math.ceil(entries.length / MAX_PER_ROW);
+const perRow = Math.ceil(entries.length / rows);
+
 ---
 
 <StarlightPage frontmatter={{ title: Number(year) === OLDEST_YEAR ? `Video Games of ${year} and earlier` : `Thoughts About Games I Played During ${year}` }}>
 	
-	<nav class="covers not-content" aria-label="Games on this page">
+	<nav class="covers not-content" style={`--per-row: ${perRow}`} aria-label="Games on this page">
 	{entries.map(({ id, data }) => (
 		<a href={`#${id}`} title={data.title}>
 			{data.cover ? (
@@ -63,7 +69,9 @@ const formatDate = (date: Date) =>
 	flex-wrap: wrap;
 	justify-content: center;
 	gap: 0.3rem;
-	margin-block: 1rem 2rem;
+	/* Only wide enough for the chosen number of covers */
+	max-width: calc(var(--per-row) * 7.5rem + (var(--per-row) - 1) * 0.3rem + 1px);
+	margin: 1rem auto 2rem;
 	}
 	.covers a {
 		width: 7.5rem;

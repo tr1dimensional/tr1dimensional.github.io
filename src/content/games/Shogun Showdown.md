@@ -12,6 +12,6 @@ cover: ./images/shogun-showdown.jpg
 platform: Steam
 rating:
 order: 150
+thoughts?: false
 ---
-
-Your review goes here.
+[Thoughts to be added]

@@ -11,5 +11,6 @@ cover: ./images/ori-and-the-blind-forest-definitive-edition.jpg
 platform: Steam
 rating:
 order: 1
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

@@ -11,5 +11,6 @@ cover: ./images/party-animals.jpg
 platform: Steam
 rating:
 order: 120
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

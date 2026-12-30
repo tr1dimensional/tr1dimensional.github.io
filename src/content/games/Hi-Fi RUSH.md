@@ -11,5 +11,6 @@ cover: ./images/hi-fi-rush.jpg
 platform: Steam
 rating:
 order: 1
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

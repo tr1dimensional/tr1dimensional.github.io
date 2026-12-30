@@ -19,6 +19,9 @@ views:
       - file.name
       - formula.Year Started
       - order
+      - thoughts?
     sort:
       - property: order
         direction: ASC
+    columnSize:
+      note.thoughts?: 101

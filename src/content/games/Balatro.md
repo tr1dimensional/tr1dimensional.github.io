@@ -12,5 +12,6 @@ platform: Steam
 rating:
 order: 15
 finished: 2025
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

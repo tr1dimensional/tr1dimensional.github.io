@@ -11,5 +11,6 @@ cover: ./images/pok-mon-mystery-dungeon-explorers-of-sky.jpg
 platform: 3DS
 rating:
 order: 0
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

@@ -13,6 +13,7 @@ cover: ./images/mewgenics.jpg
 platform: Steam
 rating:
 order: 50
+thoughts?: false
 ---
 > [!collage]
 > ![](images/Mewgenics/Mewgenics1.jpg)

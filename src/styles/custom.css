@@ -6,7 +6,7 @@ hr {
 
 :root {
 	/* Font */
-	--sl-font: 'Arial Nova', Arial;
+	--sl-font: 'Inter Variable';
 }
 
 body {
@@ -45,4 +45,9 @@ body {
 	to {
 		box-shadow: 0 0 7px 3px rgb(245 197 66 / 30%), 0 0 22px 7px rgb(245 197 66 / 17%);
 	}
+}
+
+/* Space Grotesk for headings and the site name */
+h1, h2, h3, h4, .site-title {
+	font-family: 'Space Grotesk Variable', sans-serif;
 }

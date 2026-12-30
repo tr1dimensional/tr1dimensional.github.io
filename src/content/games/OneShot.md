@@ -11,5 +11,6 @@ cover: ./images/oneshot.jpg
 platform: Steam
 rating:
 order: 50
+thoughts?: false
 ---
-Your review goes here.
+[Thoughts to be added]

@@ -14,7 +14,7 @@ export default defineConfig({
 			routeMiddleware: './src/routeData.ts',
 			// Replaces the standard header with our own
 			components: { Header: './src/components/Header.astro' },
-			customCss: ['./src/styles/custom.css'],
+			customCss: ['@fontsource-variable/inter', '@fontsource-variable/space-grotesk', './src/styles/custom.css'],
 		}),
 	],
 });

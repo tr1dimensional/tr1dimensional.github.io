@@ -11,5 +11,6 @@ cover: ./images/hollow-knight.jpg
 platform: Steam
 rating:
 order: 10
+thoughts?: false
 ---
-Test
+[Thoughts to be added]
