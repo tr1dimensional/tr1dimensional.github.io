@@ -10,5 +10,6 @@ started: 2023-08-27
 cover: ./images/party-animals.jpg
 platform: Steam
 rating:
+order: 120
 ---
 Your review goes here.

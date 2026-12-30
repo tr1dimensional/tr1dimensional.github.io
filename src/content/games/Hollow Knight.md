@@ -10,5 +10,6 @@ started: 2021-12-20
 cover: ./images/hollow-knight.jpg
 platform: Steam
 rating:
+order: 10
 ---
 Test

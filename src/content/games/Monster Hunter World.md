@@ -10,5 +10,6 @@ started: 2023-08-16
 cover: ./images/monster-hunter-world.jpg
 platform: Steam
 rating:
+order: 80
 ---
 Your review goes here.

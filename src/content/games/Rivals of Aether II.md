@@ -11,5 +11,6 @@ started: 2024-10-23
 cover: ./images/rivals-of-aether-ii.jpg
 platform: Steam
 rating:
+order: 80
 ---
 Your review goes here.

@@ -10,5 +10,6 @@ started: 2024-06-28
 cover: ./images/hi-fi-rush.jpg
 platform: Steam
 rating:
+order: 1
 ---
 Your review goes here.

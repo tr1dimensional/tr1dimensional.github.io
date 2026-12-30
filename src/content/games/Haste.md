@@ -10,5 +10,6 @@ started: 2025-04-04
 cover: ./images/haste.jpg
 platform: Steam
 rating:
+order: 40
 ---
 Your review goes here.

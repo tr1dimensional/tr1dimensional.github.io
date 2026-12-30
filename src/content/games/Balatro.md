@@ -10,5 +10,7 @@ started: 2024-08-05
 cover: ./images/balatro.jpg
 platform: Steam
 rating:
+order: 15
+finished: 2025
 ---
 Your review goes here.

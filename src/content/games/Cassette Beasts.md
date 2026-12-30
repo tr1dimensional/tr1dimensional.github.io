@@ -10,5 +10,6 @@ started: 2024-07-15
 cover: ./images/cassette-beasts.jpg
 platform: Steam
 rating:
+order: 50
 ---
 Your review goes here.

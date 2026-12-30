@@ -5,6 +5,7 @@
     "tags": "tags",
     "publisher": "multitext",
     "released": "number",
-    "developer": "multitext"
+    "developer": "multitext",
+    "finished": "number"
   }
 }

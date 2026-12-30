@@ -11,6 +11,7 @@ started: 2026-07-22
 cover: ./images/denshattack.jpg
 platform: Steam
 rating:
+order: 15
 ---
 
 Your review goes here.

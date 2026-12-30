@@ -1,0 +1,32 @@
+---
+// Makes links to another game's .md file point to its review on the site
+import { getGamesByYear, getBacklog } from '../lib/games';
+
+const fileName = (path: string) => path.split('/').pop()!.toLowerCase();
+
+const links: Record<string, string> = {};
+for (const [year, games] of await getGamesByYear()) {
+	for (const game of games) {
+		links[fileName(game.filePath!)] = `/games/${year}/#${game.id}`;
+	}
+}
+// Backlog games have no review yet, so they link to the games page
+for (const game of await getBacklog()) {
+	links[fileName(game.filePath!)] = '/games/';
+}
+---
+
+<div id="game-links" data-links={JSON.stringify(links)} hidden></div>
+
+<script>
+	const links = JSON.parse(document.getElementById('game-links')!.dataset.links!);
+
+	document.querySelectorAll<HTMLAnchorElement>('article a[href]').forEach((link) => {
+		const href = link.getAttribute('href')!;
+		// Leave links to other websites alone
+		if (/^[a-z]+:/i.test(href)) return;
+
+		const file = decodeURIComponent(href.split('#')[0]).split('/').pop()!.toLowerCase();
+		if (links[file]) link.href = links[file];
+	});
+</script>

@@ -10,6 +10,7 @@ started: 2026-10-13
 cover: ./images/ball-x-pit.jpg
 platform: Steam
 rating:
+order: 100
 ---
 
 Your review goes here.

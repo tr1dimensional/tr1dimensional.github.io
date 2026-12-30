@@ -11,5 +11,6 @@ started: 2025-11-15
 cover: ./images/windswept.jpg
 platform: Steam
 rating:
+order: 70
 ---
 Your review goes here.

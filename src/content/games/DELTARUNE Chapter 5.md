@@ -10,5 +10,6 @@ started: 2026-06-24
 cover: ./images/deltarune-chapter-5.jpg
 platform: Steam
 rating:
+order: 20
 ---
 Your review goes here.

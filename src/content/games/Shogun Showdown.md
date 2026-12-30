@@ -11,6 +11,7 @@ started: 2026-12-14
 cover: ./images/shogun-showdown.jpg
 platform: Steam
 rating:
+order: 150
 ---
 
 Your review goes here.

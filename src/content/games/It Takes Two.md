@@ -10,5 +10,6 @@ started: 2025-03-21
 cover: ./images/it-takes-two.jpg
 platform: Steam
 rating:
+order: 60
 ---
 Your review goes here.

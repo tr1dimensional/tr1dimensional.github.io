@@ -1,0 +1,24 @@
+formulas:
+  Year Started: |+
+    If(finished.IsEmpty(), If(started.format('YYYY') > 2022, started.format('YYYY'), "< 2022")
+    , finished.toString())
+
+
+
+
+views:
+  - type: table
+    name: View
+    filters:
+      and:
+        - '!file.ext.containsAny("jpg", "png", "base")'
+    groupBy:
+      property: formula.Year Started
+      direction: ASC
+    order:
+      - file.name
+      - formula.Year Started
+      - order
+    sort:
+      - property: order
+        direction: ASC

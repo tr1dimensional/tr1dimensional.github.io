@@ -10,6 +10,7 @@ started: 2026-06-04
 cover: ./images/blasphemous.jpg
 platform: Steam
 rating:
+order: 80
 ---
 
 Your review goes here.

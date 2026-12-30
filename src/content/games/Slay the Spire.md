@@ -10,5 +10,6 @@ started: 2025-05-13
 cover: ./images/slay-the-spire.jpg
 platform: Steam
 rating:
+order: 30
 ---
 Your review goes here.

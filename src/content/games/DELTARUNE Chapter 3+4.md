@@ -10,5 +10,6 @@ started: 2025-06-04
 cover: ./images/deltarune-chapter-3+4.jpg
 platform: Steam
 rating:
+order: 20
 ---
 Your review goes here.

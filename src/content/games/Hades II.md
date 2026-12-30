@@ -10,5 +10,6 @@ started: 2025-12-24
 cover: ./images/hades-ii.jpg
 platform: Steam
 rating:
+order: 10
 ---
 Your review goes here.

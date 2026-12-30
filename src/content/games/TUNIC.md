@@ -10,6 +10,7 @@ started:
 cover: ./images/tunic.jpg
 platform: Steam
 rating:
+order: 0
 ---
 
 Your review goes here.

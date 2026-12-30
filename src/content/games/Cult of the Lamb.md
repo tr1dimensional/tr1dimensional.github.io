@@ -10,5 +10,6 @@ started: 2023-07-08
 cover: ./images/cult-of-the-lamb.jpg
 platform: Steam
 rating:
+order: 60
 ---
 Your review goes here.

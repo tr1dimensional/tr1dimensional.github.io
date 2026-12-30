@@ -10,6 +10,7 @@ started: 2026-08-05
 cover: ./images/the-artisan-of-glimmith.jpg
 platform: Steam
 rating:
+order: 70
 ---
 
 Your review goes here.

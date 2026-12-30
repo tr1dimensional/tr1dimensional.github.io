@@ -6,11 +6,12 @@ publisher:
   - FromSoftware, Inc. 
   - Bandai Namco Entertainment
 released: 2016
-completion:
+completion: backlog
 started: 2026-09-25
 cover: ./images/dark-souls-iii.jpg
 platform: Steam
 rating:
+order: 120
 ---
 
 Your review goes here.

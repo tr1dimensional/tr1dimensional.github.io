@@ -10,5 +10,6 @@ started: 2023-05-04
 cover: ./images/oneshot.jpg
 platform: Steam
 rating:
+order: 50
 ---
 Your review goes here.

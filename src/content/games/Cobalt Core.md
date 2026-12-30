@@ -7,8 +7,10 @@ publisher:
 released: 2023
 completion: 100%
 started: 2023-12-21
+finished: 2024
 cover: ./images/cobalt-core.jpg
 platform: Steam
 rating:
+order: 30
 ---
 Your review goes here.

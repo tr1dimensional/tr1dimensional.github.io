@@ -11,5 +11,6 @@ started: 2023-01-06
 cover: ./images/plateup.jpg
 platform: Steam
 rating:
+order: 70
 ---
 Your review goes here.

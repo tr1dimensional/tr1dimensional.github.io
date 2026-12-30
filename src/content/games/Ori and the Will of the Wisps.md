@@ -10,5 +10,6 @@ started: 2023-01-20
 cover: ./images/ori-and-the-will-of-the-wisps.jpg
 platform: Steam
 rating:
+order: 10
 ---
 Your review goes here.

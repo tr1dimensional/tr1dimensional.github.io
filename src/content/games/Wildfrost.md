@@ -11,5 +11,6 @@ started: 2025-03-23
 cover: ./images/wildfrost.jpg
 platform: Steam
 rating:
+order: 50
 ---
 Your review goes here.
