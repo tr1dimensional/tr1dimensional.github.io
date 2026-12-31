@@ -13,7 +13,7 @@ const favourites = await getFavourites();
 	{favourites.length > 0 && (
 	<section class="favourites wide">
 		<h2>Personal Favourites</h2>
-		<div class="covers not-content">
+		<div class="game-covers not-content">
 			{favourites.map(({ data }) =>
 				data.cover ? (
 					<Image src={data.cover} alt={data.title} title={data.title} width={720} class={data.completion === '100%' ? 'full-completion' : undefined}/>
@@ -43,7 +43,7 @@ const favourites = await getFavourites();
 		{years.map(([year, games]) => (
 			<a class:list={['year', { wide: year === OLDEST_YEAR }]} href={`/games/${year}/`}>
 				<h2>{year === OLDEST_YEAR ? `${year} and Earlier` : year}</h2>
-				<div class="covers">
+				<div class="game-covers">
 					{games.map(({ data }) =>
 						data.cover ? (
 							<Image src={data.cover} alt={data.title} width={720} class={data.completion === '100%' ? 'full-completion' : undefined} />
@@ -57,7 +57,7 @@ const favourites = await getFavourites();
 		{backlog.length > 0 && (
 		<section class="year wide">
 			<h2>Backlog</h2>
-			<div class="covers">
+			<div class="game-covers">
 				{backlog.map(({ data }) =>
 					data.cover ? (
 						<Image src={data.cover} alt={data.title} title={data.title} width={320} />
@@ -101,13 +101,13 @@ const favourites = await getFavourites();
 		color: var(--sl-color-white);
 		
 	}
-	.covers {
+	.game-covers {
 		display: flex;
 		flex-wrap: wrap;
 		justify-content: center;
 		gap: 0.3rem;
 	}
-	.covers > :global(*) {
+	.game-covers > :global(*) {
 		width: 6.5rem;
 		height: auto;
 		object-fit: cover;
@@ -115,7 +115,7 @@ const favourites = await getFavourites();
 		border: 2px solid var(--sl-color-gray-5);
 	}
 	/* Larger covers for favourites */
-	.favourites .covers > :global(*) {
+	.favourites .game-covers > :global(*) {
 		width: 7.5rem;
 	}
 	.no-cover {

@@ -50,25 +50,28 @@ body {
 	--glow-outer: 30%;
 }
 
-.covers .full-completion {
-	border-color: rgb(var(--glow-rgb) / var(--glow-border)) !important;
-	box-shadow:
-		0 0 4px 2px rgb(var(--glow-rgb) / var(--glow-inner)),
-		0 0 14px 4px rgb(var(--glow-rgb) / var(--glow-outer));
+/* Gold glow around 100% completed games */
+.game-covers .full-completion,
+.game-covers.full-completion {
+    border-color: rgb(var(--glow-rgb) / var(--glow-border)) !important;
+    box-shadow:
+        0 0 4px 2px rgb(var(--glow-rgb) / var(--glow-inner)),
+        0 0 14px 4px rgb(var(--glow-rgb) / var(--glow-outer));
 }
 
 @media (prefers-reduced-motion: no-preference) {
-	.covers .full-completion {
-		animation: glow-pulse 4s ease-in-out infinite alternate;
-	}
+    .game-covers .full-completion,
+    .game-covers.full-completion {
+        animation: glow-pulse 4s ease-in-out infinite alternate;
+    }
 }
 
 @keyframes glow-pulse {
-	to {
-		box-shadow:
-			0 0 7px 3px rgb(var(--glow-rgb) / var(--glow-inner)),
-			0 0 22px 7px rgb(var(--glow-rgb) / var(--glow-outer));
-	}
+    to {
+        box-shadow:
+            0 0 7px 3px rgb(var(--glow-rgb) / var(--glow-inner)),
+            0 0 22px 7px rgb(var(--glow-rgb) / var(--glow-outer));
+    }
 }
 
 /* Space Grotesk for headings and the site name */

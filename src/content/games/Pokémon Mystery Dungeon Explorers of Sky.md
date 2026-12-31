@@ -12,6 +12,6 @@ platform: 3DS
 rating:
 order: 0
 thoughts?: false
-rank: 0
+rank: 1
 ---
 [Thoughts to be added]

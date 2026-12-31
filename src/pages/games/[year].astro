@@ -6,21 +6,21 @@ import { getGamesByYear, OLDEST_YEAR } from '../../lib/games';
 import Slideshows from '../../components/Slideshows.astro';
 import GameLinks from '../../components/GameLinks.astro';
 
-// Creates one page for every year that has at least one game
+// Creates one page for every year that has at least one game in the database.
 export async function getStaticPaths() {
-	const years = await getGamesByYear();
-	return years.map(([year, games]) => ({ params: { year: String(year) }, props: { games } }));
+    const years = await getGamesByYear();
+    return years.map(([year, games]) => ({ params: { year: String(year) }, props: { games } }));
 }
 
-const { year } = Astro.params;
-const entries = [];
+const { year } = Astro.params; // Retrieve the year from the URL.
+const entries = []; // Create array to store games and the rendered Markdown.
 for (const game of Astro.props.games) {
-	const { Content } = await render(game);
-	entries.push({ ...game, Content });
+    const { Content } = await render(game); // Render the Markdown associated with each game.
+    entries.push({ ...game, Content }); // Store the game info and rendered content.
 }
 
 const formatDate = (date: Date) =>
-	date.toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC' });
+    date.toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC' });
 
 // Most covers allowed on one row
 const MAX_PER_ROW = 8;
@@ -29,77 +29,393 @@ const perRow = Math.ceil(entries.length / rows);
 
 ---
 
-<StarlightPage frontmatter={{ title: Number(year) === OLDEST_YEAR ? `Video Games of ${year} and earlier` : `Thoughts About Games I Played During ${year}` }}>
-	
-	<p><a href="/games/">← Back</a></p>
-	
-	<nav class="covers not-content" style={`--per-row: ${perRow}`} aria-label="Games on this page">
-	{entries.map(({ id, data }) => (
-		<a href={`#${id}`} title={data.title}>
-			{data.cover ? (
-				<Image src={data.cover} alt={data.title} width={720} class={data.completion === '100%' ? 'full-completion' : undefined} />
-			) : (
-				<span class:list={['no-cover', { 'full-completion': data.completion === '100%' }]}>{data.title}</span>
-			)}
-		</a>
-	))}
-	</nav>
+<StarlightPage frontmatter={{ title: Number(year) === OLDEST_YEAR ? `Thoughts About Games of ${year} & Earlier` : `Thoughts About Games I Played During ${year}` }}>
+    <div id="page-top"></div>
 
-	<hr>
+    <div class="game-layout">
+        <!-- Create left sidebar -->
+        <nav class="game-sidebar not-content" aria-label="Game Sidebar Selection">
+            <div class="game-list">
+                {entries.map(({id, data}, index) => (
+                    <a
+						href="#page-top"
+						data-game-id={id}
+						class:list={[
+							'game-covers',
+							{
+								active: index === 0,
+								'full-completion': data.completion === '100%'
+							}
+						]}
+						title={data.title}
+						aria-label={`View review: ${data.title}`}
+						aria-current={index === 0 ? 'true' : undefined}
+					>
+						{data.cover ? (
+							<Image
+								src={data.cover}
+								alt={data.title}
+								width={720}
+							/>
+						) : (
+							<span class="no-cover">
+								{data.title}
+							</span>
+						)}
+					</a>
+                ))}
+            </div>
+        </nav>
 
-	{entries.map(({ id, data, Content }) => (
-		<article>
-			<h2 id={id}>{data.title}</h2>
-			<p>
-				{[
-					data.completion && (data.completion === '100%' ? '100% complete' : 'Completed'),
-					data.platform != null && data.platform,
-					data.rating != null && `${data.rating}/10`,
-				].filter(Boolean).join(' · ')}
-			</p>
-			<Content />
-		</article>
-		<hr>
-	))}
-	<Slideshows />
-	<GameLinks />
+        <main class="thoughts-panel" aria-live="polite">
+            {entries.map(({id, data, Content}, index) => (
+                <article
+                    id={id}
+                    class:list={["game-thoughts", {active: index === 0}]}
+                >
+                    <h2>{data.title}</h2>
+                    <p class="game-metadata">
+                        {[
+                            data.completion && (
+                                data.completion === "100%" ? "100% completion" : "Completed"
+                            ),
+                            data.platform != null && data.platform,
+                            data.rating != null && `${data.rating}/10`,
+                        ].filter(Boolean).join(" · ")}
+                    </p>
+                    <Content />
+                </article>
+            ))}
+        </main>
+    </div>
+
+    <Slideshows />
+    <GameLinks />
 </StarlightPage>
 
+
+<script>
+    // Retrieve the sidebar, game covers and review articles
+    const sidebar = document.querySelector<HTMLElement>('.game-sidebar');
+    const reviews = document.querySelectorAll<HTMLElement>('.game-thoughts');
+    const links = document.querySelectorAll<HTMLAnchorElement>('[data-game-id]');
+
+    // Extract and decode the game ID from a URL fragment
+    function getIdFromHash(hash: string): string {
+        try {
+            return decodeURIComponent(hash.replace(/^#/, ''));
+        } catch {
+            return hash.replace(/^#/, '');
+        }
+    }
+
+    // Return the main webpage to the top
+    function scrollPageToTop() {
+        const reducedMotion = window.matchMedia(
+            '(prefers-reduced-motion: reduce)'
+        ).matches;
+
+        window.scrollTo({
+            top: 0,
+            behavior: reducedMotion ? 'auto' : 'smooth'
+        });
+    }
+
+    // Scroll the sidebar to keep the selected cover visible.
+    // Works vertically on desktop and horizontally on mobile.
+    function scrollSidebarToLink(link: HTMLAnchorElement) {
+        if (!sidebar) return;
+
+        const sidebarRect = sidebar.getBoundingClientRect();
+        const linkRect = link.getBoundingClientRect();
+
+        const topDelta =
+            linkRect.top < sidebarRect.top
+                ? linkRect.top - sidebarRect.top
+                : linkRect.bottom > sidebarRect.bottom
+                    ? linkRect.bottom - sidebarRect.bottom
+                    : 0;
+
+        const leftDelta =
+            linkRect.left < sidebarRect.left
+                ? linkRect.left - sidebarRect.left
+                : linkRect.right > sidebarRect.right
+                    ? linkRect.right - sidebarRect.right
+                    : 0;
+
+        if (topDelta !== 0 || leftDelta !== 0) {
+            const reducedMotion = window.matchMedia(
+                '(prefers-reduced-motion: reduce)'
+            ).matches;
+
+            sidebar.scrollBy({
+                top: topDelta,
+                left: leftDelta,
+                behavior: reducedMotion ? 'auto' : 'smooth'
+            });
+        }
+    }
+
+    // Display the selected review and update the active cover
+    function selectReview(id: string, scroll = true) {
+        const selected = Array.from(reviews).find(
+            review => review.id === id
+        );
+
+        if (!selected) return;
+
+        // CSS handles the fade transition between reviews
+        reviews.forEach(review => {
+            review.classList.toggle('active', review === selected);
+        });
+
+        // Update the selected cover and accessibility attributes
+        let selectedLink: HTMLAnchorElement | undefined;
+
+        links.forEach(link => {
+            const active = link.dataset.gameId === id;
+
+            link.classList.toggle('active', active);
+
+            if (active) {
+                link.setAttribute('aria-current', 'true');
+                selectedLink = link;
+            } else {
+                link.removeAttribute('aria-current');
+            }
+        });
+
+        // Automatically scroll the sidebar when necessary
+        if (scroll && selectedLink) {
+            scrollSidebarToLink(selectedLink);
+        }
+    }
+
+    // Handle clicks on game covers
+    sidebar?.addEventListener('click', event => {
+        if (!(event.target instanceof Element)) return;
+
+        const link = event.target.closest<HTMLAnchorElement>(
+            '[data-game-id]'
+        );
+
+        if (!link) return;
+
+        // Preserve normal browser behaviour for modified clicks
+        if (
+            event.button !== 0 ||
+            event.ctrlKey ||
+            event.metaKey ||
+            event.shiftKey ||
+            event.altKey
+        ) return;
+
+        event.preventDefault();
+
+        // Retrieve the game ID independently of the link destination
+        const id = link.dataset.gameId;
+
+        if (!id) return;
+
+        // Update the URL without reloading the page
+        history.pushState(null, '', `#${encodeURIComponent(id)}`);
+
+        // Display the selected review
+        selectReview(id);
+
+        // Return the main webpage to the top
+        scrollPageToTop();
+    });
+
+    // Support browser back and forward navigation
+    window.addEventListener('popstate', () => {
+        const id = getIdFromHash(window.location.hash);
+
+        // Check that the URL contains a valid game ID
+        const validId = Array.from(reviews).some(
+            review => review.id === id
+        );
+
+        // Display the appropriate review
+        selectReview(validId ? id : reviews[0]?.id ?? '', true);
+
+        // Return the main webpage to the top
+        scrollPageToTop();
+    });
+
+    // Display the requested review when opening a direct link.
+    // Otherwise, display the first game by default.
+    const initialId = getIdFromHash(window.location.hash);
+    const initialReview = Array.from(reviews).some(
+        review => review.id === initialId
+    );
+
+    if (initialReview) {
+        selectReview(initialId, true);
+        scrollPageToTop();
+    } else if (reviews.length > 0) {
+        selectReview(reviews[0].id, false);
+    }
+</script>
+
+
 <style>
-	.covers {
-	display: flex;
-	flex-wrap: wrap;
-	justify-content: center;
-	gap: 0.3rem;
-	/* Only wide enough for the chosen number of covers */
-	max-width: calc(var(--per-row) * 7.5rem + (var(--per-row) - 1) * 0.3rem + 1px);
-	margin: 1rem auto 2rem;
-	}
-	.covers a {
-		width: 7.5rem;
-	}
-	.covers a {
-		color: var(--sl-color-text);
-		text-decoration: none;
-	}
-	.covers :global(img),
-	.no-cover {
-		display: block;
-		width: 100%;
-		height: auto;
-		border-radius: 2.5%;
-		border: 2px solid var(--sl-color-gray-5);
-	}
-	.covers a:hover :global(img),
-	.covers a:hover .no-cover {
-		border-color: var(--sl-color-text-accent);
-	}
-	.no-cover {
-		display: grid;
-		place-items: center;
-		aspect-ratio: 264 / 374;
+    /* Use greater proportion of page width */
+    :global(:root:has(.game-layout)) {
+        --sl-content-width: 90rem;
+    }
+
+    /* Create two-panel layout */
+    .game-layout {
+        display: grid;
+        grid-template-columns: minmax(15rem, 17vw) minmax(0, 1fr);
+        gap: 1rem;
+        align-items: start;
+    }
+
+    /* Left Sidebar */
+    .game-sidebar {
+        position: sticky;
+        top: 5.5rem;
+        max-height: calc(100vh - 2rem);
+        overflow-y: auto;
+        scrollbar-width: thin;
+        scrollbar-color: var(--sl-color-gray-4) transparent;
+    }
+
+    /* Game Cover Grid */
+    .game-list {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 0.25rem;
 		padding: 0.5rem;
-		text-align: center;
-		background: var(--sl-color-gray-6);
-	}
+    }
+
+    .game-covers {
+        display: block;
+        min-width: 0;
+        overflow: hidden;
+        border: 2px solid var(--sl-color-gray-5);
+        border-radius: 2.5%;
+        color: var(--sl-color-text);
+        text-decoration: none;
+        transition: border-color 0.2s ease;
+    }
+
+    .game-covers :global(img) {
+        display: block;
+        width: 100%;
+        height: auto;
+    }
+
+    /* Highlight the selected game and hovered covers */
+    .game-covers:hover,
+    .game-covers:focus-visible,
+    .game-covers.active {
+        border-color: var(--sl-color-text-accent) !important;
+    }
+
+    /* Missing cover placeholders */
+    .no-cover {
+        display: grid;
+        place-items: center;
+        width: 100%;
+        aspect-ratio: 187 / 224;
+        padding: 0.5rem;
+        text-align: center;
+        background: var(--sl-color-gray-6);
+    }
+
+    /* Right review panel */
+    .thoughts-panel {
+        position: relative;
+        min-width: 0;
+        --review-padding: 3rem;
+        padding: var(--review-padding);
+        border: 2px solid var(--sl-color-gray-5);
+		overflow: clip;
+    }
+
+    /* Review heading */
+    .game-thoughts h2 {
+        margin-top: 0;
+        margin-bottom: 0.5rem;
+        color: var(--sl-color-white);
+    }
+
+    /* Game metadata */
+    .game-metadata {
+        color: var(--sl-color-gray-2);
+    }
+
+    /* Prevent review images overflowing the panel */
+    .game-thoughts :global(img) {
+        max-width: 100%;
+        height: auto;
+    }
+
+    /* Fade transition between reviews */
+    .game-thoughts {
+        transition:
+            opacity 250ms ease,
+            visibility 0s linear 250ms;
+    }
+
+    /* Hide inactive reviews without affecting panel height */
+    .game-thoughts:not(.active) {
+        position: absolute;
+        inset: var(--review-padding);
+        opacity: 0;
+        visibility: hidden;
+        pointer-events: none;
+    }
+
+    /* Display and fade in the active review */
+    .game-thoughts.active {
+        position: relative;
+        opacity: 1;
+        visibility: visible;
+        pointer-events: auto;
+        transition:
+            opacity 250ms ease,
+            visibility 0s;
+    }
+
+    /* One-column layout on narrow screens */
+    @media (max-width: 60rem) {
+        .game-layout {
+            grid-template-columns: minmax(0, 1fr);
+        }
+
+        /* Convert the sidebar into a horizontal scrolling strip */
+        .game-sidebar {
+            position: static;
+            max-height: none;
+            overflow-x: auto;
+            overflow-y: hidden;
+        }
+
+        .game-list {
+            display: flex;
+            width: max-content;
+            gap: 0.25rem;
+            padding-bottom: 0.5rem;
+        }
+
+        .game-covers {
+            flex: 0 0 6.5rem;
+        }
+
+        .thoughts-panel {
+            width: 100%;
+        }
+    }
+
+    /* Respect reduced-motion accessibility preferences */
+    @media (prefers-reduced-motion: reduce) {
+        .game-covers,
+        .game-thoughts {
+            transition: none;
+        }
+    }
 </style>

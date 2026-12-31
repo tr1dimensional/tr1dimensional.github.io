@@ -15,11 +15,12 @@ thoughts?: true
 rank: 1
 ---
 > [!collage] big-left
-> ![Ouch,](images/Slay%20the%20Spire%20II/Vakuu.jpg)
-> ![Broke...](images/Slay%20the%20Spire%20II/FeedingFrenzy.jpg)
 > ![](images/Slay%20the%20Spire%20II/Ironclad.jpg)
+> ![I don't think Vakuu's feeling too good...](images/Slay%20the%20Spire%20II/Vakuu.jpg)
+> ![Broke...](images/Slay%20the%20Spire%20II/FeedingFrenzy.jpg)
 
-The Spire returns bigger and better than the [previous instalment,](Slay%20the%20Spire.md) with a fresh lick of paint, interesting new characters and mechanics, new spins on the old cast, and while maintaining the
+
+The Spire returns bigger and better than the [previous installment,](Slay%20the%20Spire.md) with a fresh lick of paint, interesting new characters and mechanics, new spins on the old cast, and while maintaining the
 familiar difficulty that we've come to expect from the likes of Mega Crit. Slay the Spire II has been my favourite roguelike to play this year, despite only being in Early Access currently, and to that end I've sunk more than 410 hours into the game as of writing my thoughts down during December 2026, becoming my most played Steam game beating out [Hollow Knight](Hollow%20Knight.md).
 
 While I wasn't present for the Early Access process of the original Slay the Spire, the changes, additions and removals that have been made so far indicate a promising future for the game, both content-wise and difficulty-wise. Already, the game feels much grander in scale compared to the original, and while I predominately play on A10 difficulty with all characters and win a decent proportion of my runs, I definitely feel like I need to improve my play to be able to tackle the newly added Dread mode and succeed even remotely consistently.
