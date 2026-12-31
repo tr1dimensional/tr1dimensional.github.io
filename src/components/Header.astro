@@ -2,17 +2,28 @@
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import Search from 'virtual:starlight/components/Search';
 import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
+
+// Add more pages here as the site grows
+const links = [{ href: '/games/', label: 'Video Game Log' }];
 ---
 
 <div class="bar">
 	<div class="group">
 		<SiteTitle />
-		<nav>
-			<a href="/games/">Video Gaming Log</a>
+		<nav class="group">
+			{links.map(({ href, label }) => (
+				<>
+					<span class="sep" aria-hidden="true">|</span>
+					<a href={href} aria-current={Astro.url.pathname.startsWith(href) ? 'page' : undefined}>
+						{label}
+					</a>
+				</>
+			))}
 		</nav>
 	</div>
 	<div class="group">
 		<Search />
+		<span class="sep theme-sep" aria-hidden="true">|</span>
 		<ThemeSelect />
 	</div>
 </div>
@@ -32,12 +43,16 @@ import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 		gap: 1.25rem;
 		min-width: 0;
 	}
+	.sep {
+		color: var(--sl-color-gray-4);
+	}
 	nav a {
 		color: var(--sl-color-text);
 		text-decoration: none;
 		white-space: nowrap;
 	}
-	nav a:hover {
+	nav a:hover,
+	nav a[aria-current='page'] {
 		color: var(--sl-color-text-accent);
 	}
 
@@ -59,6 +74,7 @@ import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 		.group {
 			gap: 0.6rem;
 		}
+		.theme-sep,
 		.bar :global(starlight-theme-select) {
 			display: none;
 		}

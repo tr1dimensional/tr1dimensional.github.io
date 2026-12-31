@@ -31,6 +31,8 @@ const perRow = Math.ceil(entries.length / rows);
 
 <StarlightPage frontmatter={{ title: Number(year) === OLDEST_YEAR ? `Video Games of ${year} and earlier` : `Thoughts About Games I Played During ${year}` }}>
 	
+	<p><a href="/games/">← Back</a></p>
+	
 	<nav class="covers not-content" style={`--per-row: ${perRow}`} aria-label="Games on this page">
 	{entries.map(({ id, data }) => (
 		<a href={`#${id}`} title={data.title}>
@@ -43,7 +45,6 @@ const perRow = Math.ceil(entries.length / rows);
 	))}
 	</nav>
 
-	<p><a href="/games/">← Back</a></p>
 	<hr>
 
 	{entries.map(({ id, data, Content }) => (

@@ -1,3 +1,8 @@
+.site-title img {
+	height: 4rem;
+	width: auto;
+}
+
 hr {
 	border: none;
 	background-color: currentColor;
@@ -29,21 +34,40 @@ body {
 	--sl-color-bg: #ffffff;
 }
 
-/* Gold glow around 100% completed games */
+/* Gold glow around 100% completed games (dark mode values) */
+:root {
+	--glow-rgb: 245 197 66;
+	--glow-border: 50%;
+	--glow-inner: 30%;
+	--glow-outer: 15%;
+}
+
+/* Deeper and stronger in light mode */
+:root[data-theme='light'] {
+	--glow-rgb: 204 138 0;
+	--glow-border: 50%;
+	--glow-inner: 40%;
+	--glow-outer: 30%;
+}
+
 .covers .full-completion {
-	border-color: rgb(245 197 66 / 50%) !important;
-	box-shadow: 0 0 4px 2px rgb(245 197 66 / 30%), 0 0 14px 4px rgb(245 197 66 / 14%);
+	border-color: rgb(var(--glow-rgb) / var(--glow-border)) !important;
+	box-shadow:
+		0 0 4px 2px rgb(var(--glow-rgb) / var(--glow-inner)),
+		0 0 14px 4px rgb(var(--glow-rgb) / var(--glow-outer));
 }
 
 @media (prefers-reduced-motion: no-preference) {
 	.covers .full-completion {
-		animation: glow-pulse 4.0s ease-in-out infinite alternate;
+		animation: glow-pulse 4s ease-in-out infinite alternate;
 	}
 }
 
 @keyframes glow-pulse {
 	to {
-		box-shadow: 0 0 7px 3px rgb(245 197 66 / 30%), 0 0 22px 7px rgb(245 197 66 / 17%);
+		box-shadow:
+			0 0 7px 3px rgb(var(--glow-rgb) / var(--glow-inner)),
+			0 0 22px 7px rgb(var(--glow-rgb) / var(--glow-outer));
 	}
 }
 

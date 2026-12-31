@@ -8,6 +8,11 @@ export default defineConfig({
 	integrations: [
 		starlight({
 			title: 'TriDimensional',
+			logo: {
+				light: './src/assets/logo.png', // shown in light mode (use a dark logo)
+				dark: './src/assets/logowhite.png',   // shown in dark mode (use a light logo)
+				replacesTitle: true,
+			},
 			// Removes the "On this page" contents list
 			tableOfContents: false,
 			// Removes the left sidebar
