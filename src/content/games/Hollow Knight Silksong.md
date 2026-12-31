@@ -12,6 +12,7 @@ publisher:
   - Team Cherry
 order: 1
 thoughts?: true
+rank: 1
 ---
 After years of anticipation, waiting, and probably delusion, it released - Hollow Knight: Silksong. Easily the game I've been most excited to play ever. The sequel to [Hollow Knight](Hollow%20Knight.md). And it was everything I wanted and more.
 > [!collage] big-left

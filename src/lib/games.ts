@@ -30,8 +30,13 @@ export async function getGamesByYear() {
 	return [...years].sort(([a], [b]) => b - a);
 }
 
-// Games you haven't started yet, in alphabetical order
+// Games I haven't started yet, in alphabetical order
 export async function getBacklog() {
 	const games = await getCollection('games', ({ data }) => data.completion === 'backlog');
+	return games.sort((a, b) => a.data.title.localeCompare(b.data.title));
+}
+
+export async function getFavourites() {
+	const games = await getCollection('games', ({ data }) => data.rank === 1);
 	return games.sort((a, b) => a.data.title.localeCompare(b.data.title));
 }

@@ -13,5 +13,6 @@ platform: Steam
 rating:
 order: 140
 thoughts?: false
+rank: 0
 ---
 [Thoughts to be added]

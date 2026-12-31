@@ -14,6 +14,7 @@ platform: Steam
 rating:
 order: 50
 thoughts?: false
+rank: 0
 ---
 > [!collage]
 > ![](images/Mewgenics/Mewgenics1.jpg)

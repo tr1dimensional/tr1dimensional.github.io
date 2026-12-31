@@ -12,6 +12,7 @@ platform: Steam
 rating:
 order: 60
 thoughts?: false
+rank: 0
 ---
 [Thoughts to be added]
 Don't worry, I didn't forget that is either ALL CAPS, or no caps. UNBEATABLE 

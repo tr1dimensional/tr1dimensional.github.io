@@ -12,6 +12,7 @@ platform: Steam
 rating:
 order: 10
 thoughts?: true
+rank: 1
 ---
 > [!collage] big-left
 > ![Ouch,](images/Slay%20the%20Spire%20II/Vakuu.jpg)

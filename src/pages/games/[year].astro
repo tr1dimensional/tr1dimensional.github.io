@@ -53,6 +53,7 @@ const perRow = Math.ceil(entries.length / rows);
 			<p>
 				{[
 					data.completion && (data.completion === '100%' ? '100% complete' : 'Completed'),
+					data.platform != null && data.platform,
 					data.rating != null && `${data.rating}/10`,
 				].filter(Boolean).join(' · ')}
 			</p>

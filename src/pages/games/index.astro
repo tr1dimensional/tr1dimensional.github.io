@@ -1,20 +1,39 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { Image } from 'astro:assets';
-import { getGamesByYear, OLDEST_YEAR, getBacklog } from '../../lib/games';
+import { getGamesByYear, OLDEST_YEAR, getBacklog, getFavourites } from '../../lib/games';
+import { render } from 'astro:content';
 
 const years = await getGamesByYear();
 const backlog = await getBacklog();
+const favourites = await getFavourites();
 ---
 
 <StarlightPage frontmatter={{ title: 'Video Game Log' }}>
+	{favourites.length > 0 && (
+	<section class="favourites wide">
+		<h2>Personal Favourites</h2>
+		<div class="covers not-content">
+			{favourites.map(({ data }) =>
+				data.cover ? (
+					<Image src={data.cover} alt={data.title} title={data.title} width={720} class={data.completion === '100%' ? 'full-completion' : undefined}/>
+				) : (
+					<span class:list={['no-cover', { 'full-completion': data.completion === '100%' }]}>{data.title}</span>
+				)
+			)}
+		</div>
+	</section>
+	)}	
+
+	<hr>
+
 	<article>
 		<h2>Yearly Breakdown</h2>
 		<p>
 			This is a personal log of the video games that I have played, predominately ones after 2022 which is when I decided to properly 
 			archive tidbits such as screenshots and thoughts about them. Most games will mainly have a short summary of
 			thoughts alongside collages and slideshows from the game, though some (usually the ones I have fully obtained
-			all achivements for) will have longer breakdowns. Any game with a golden glow I have achieved full completion
+			all achivements for or my favourites) will have longer breakdowns. Any game with a golden glow I have achieved full completion
 			for.
 		</p>
 	</article>	
@@ -51,13 +70,13 @@ const backlog = await getBacklog();
 		)}
 	</div>
 
-	<p>Capsule art sourced from <a href="https://www.igdb.com">IGDB.com</a></p>
+	<footer>Capsule art sourced from <a href="https://www.igdb.com">IGDB.com</a></footer>
 </StarlightPage>
 
 <style>
 	/* Use more of the screen, on this page only */
 	:global(:root:has(.years)) {
-		--sl-content-width: 100rem;
+		--sl-content-width: 90rem;
 	}
 	.years {
 		display: grid;
@@ -89,11 +108,15 @@ const backlog = await getBacklog();
 		gap: 0.3rem;
 	}
 	.covers > :global(*) {
-		width: 7.5rem;
+		width: 6.5rem;
 		height: auto;
 		object-fit: cover;
 		border-radius: 2.5%;
 		border: 2px solid var(--sl-color-gray-5);
+	}
+	/* Larger covers for favourites */
+	.favourites .covers > :global(*) {
+		width: 7.5rem;
 	}
 	.no-cover {
 		display: grid;

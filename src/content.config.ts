@@ -12,12 +12,13 @@ const games = defineCollection({
 			developer: z.union([z.string(), z.array(z.string())]).nullish(),
 			publisher: z.union([z.string(), z.array(z.string())]).nullish(),
 			released: z.number().nullish(),
-			completion: z.enum(['100%', 'backlog', 'progress']).nullish(),
+			completion: z.enum(['100%', 'backlog', 'progress', 'complete']).nullish(),
 			started: z.date().nullish(),
 			finished: z.number().nullish(),
 			order: z.number().nullish(),
 			platform: z.string().nullish(),
 			rating: z.number().nullish(),
+			rank: z.number().nullish(),
 			cover: image().nullish(),
 		})
 			.refine((data) => data.completion === 'backlog' || data.started, {

@@ -12,6 +12,7 @@ platform: Steam
 rating:
 order: 1
 thoughts?: true
+rank: 1.1
 ---
 > [!collage] big-left
 > ![](images/Hollow%20Knight%20Silksong/DrownedDepths.jpg)
