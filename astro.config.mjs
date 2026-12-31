@@ -9,8 +9,8 @@ export default defineConfig({
 		starlight({
 			title: 'TriDimensional',
 			logo: {
-				light: './src/assets/logo.png', // shown in light mode (use a dark logo)
-				dark: './src/assets/logowhite.png',   // shown in dark mode (use a light logo)
+				light: './src/assets/Logo.png', // shown in light mode (use a dark logo)
+				dark: './src/assets/LogoWhite.png',   // shown in dark mode (use a light logo)
 				replacesTitle: true,
 			},
 			// Removes the "On this page" contents list
