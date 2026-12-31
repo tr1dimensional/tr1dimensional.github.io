@@ -21,14 +21,23 @@ const games = defineCollection({
 			rank: z.number().nullish(),
 			cover: image().nullish(),
 		})
-			.refine((data) => data.completion === 'backlog' || data.started, {
+		.refine((data) => data.completion === 'backlog' || data.started, {
 			message: 'Add a started date, or set completion to backlog',
 			path: ['started'],
+		}),
+});
+
+
+const guestbook = defineCollection({
+	loader: glob({ pattern: '**/*.md', base: './src/content/guestbook' }),
+	schema: z.object({
+		name: z.string(),
+		date: z.date(),
 	}),
 });
 
 export const collections = {
 	docs: defineCollection({ loader: docsLoader(), schema: docsSchema() }),
-	games,	
-	
+	games,
+	guestbook,
 };

@@ -40,3 +40,10 @@ export async function getFavourites() {
 	const games = await getCollection('games', ({ data }) => data.rank === 1);
 	return games.sort((a, b) => a.data.title.localeCompare(b.data.title));
 }
+
+// The address of a game's review. Backlog games don't have one yet
+export function gameUrl(game: Game) {
+	if (!isStarted(game)) return undefined;
+	const year = Math.max(game.data.finished ?? game.data.started.getUTCFullYear(), OLDEST_YEAR);
+	return `/games/${year}/#${game.id}`;
+}

@@ -20,10 +20,10 @@ body {
 
 /* Colours in dark mode */
 :root[data-theme='dark'] {
-	--sl-color-text: #c2c4cc;        /* normal text */
+	--sl-color-text: #d6d8df;        /* normal text */
 	--sl-color-white: #ffffff;       /* headings */
-	--sl-color-text-accent: #b3c7ff; /* links and highlights */
-	--sl-color-bg: #17181c;          /* page background */
+	--sl-color-text-accent: #d6dffa; /* links and highlights */
+	--sl-color-bg: #121218;          /* page background */
 }
 
 /* Colours in light mode */

@@ -19,13 +19,13 @@ for (const game of Astro.props.games) {
     entries.push({ ...game, Content }); // Store the game info and rendered content.
 }
 
-const formatDate = (date: Date) =>
-    date.toLocaleDateString('en-GB', {month: 'long', year: 'numeric', timeZone: 'UTC' });
 
-// Most covers allowed on one row
-const MAX_PER_ROW = 8;
-const rows = Math.ceil(entries.length / MAX_PER_ROW);
-const perRow = Math.ceil(entries.length / rows);
+const completionLabels = {
+    '100%': '100% completion',
+    complete: 'Completed',
+    progress: 'In progress',
+    backlog: 'Backlog',
+};
 
 ---
 
@@ -67,7 +67,7 @@ const perRow = Math.ceil(entries.length / rows);
             </div>
         </nav>
 
-        <main class="thoughts-panel" aria-live="polite">
+        <div class="thoughts-panel" aria-live="polite">
             {entries.map(({id, data, Content}, index) => (
                 <article
                     id={id}
@@ -76,9 +76,7 @@ const perRow = Math.ceil(entries.length / rows);
                     <h2>{data.title}</h2>
                     <p class="game-metadata">
                         {[
-                            data.completion && (
-                                data.completion === "100%" ? "100% completion" : "Completed"
-                            ),
+                            data.completion && completionLabels[data.completion],
                             data.platform != null && data.platform,
                             data.rating != null && `${data.rating}/10`,
                         ].filter(Boolean).join(" · ")}
@@ -86,7 +84,7 @@ const perRow = Math.ceil(entries.length / rows);
                     <Content />
                 </article>
             ))}
-        </main>
+        </div>
     </div>
 
     <Slideshows />
@@ -108,6 +106,56 @@ const perRow = Math.ceil(entries.length / rows);
             return hash.replace(/^#/, '');
         }
     }
+
+    const layout = document.querySelector<HTMLElement>('.game-layout')!;
+    const narrowScreen = window.matchMedia('(max-width: 60rem)');
+
+    // Choose the number of columns that gives the largest covers
+    // while still fitting every game in the window
+    function fitCovers() {
+        if (!sidebar) return;
+        sidebar.classList.remove('scrolls');
+        if (narrowScreen.matches) return;
+
+        const rem = parseFloat(getComputedStyle(document.documentElement).fontSize);
+        const gap = 0.4 * rem;
+        const smallest = 3 * rem; // Covers never shrink below this
+        const largest = 8 * rem;
+        const coverRatio = 264 / 374; // Width divided by height
+
+        const top = layout.getBoundingClientRect().top + window.scrollY;
+        const height = window.innerHeight - top - 2 * rem;
+        const maxWidth = Math.min(layout.clientWidth * 0.36, 30 * rem);
+
+        let columns = 2;
+        let width = 0;
+        for (let c = 2; c <= 3; c++) {
+            const rows = Math.ceil(links.length / c);
+            const size = Math.min(
+                (maxWidth - (c - 1) * gap) / c,
+                (height - (rows - 1) * gap) / rows * coverRatio,
+                largest
+            );
+            if (size > width + 0.5) {
+                columns = c;
+                width = size;
+            }
+        }
+
+        // Too many games for this window: keep them legible and allow scrolling
+        if (width < smallest) {
+            width = smallest;
+            columns = 3;
+            sidebar.classList.add('scrolls');
+        }
+
+        layout.style.setProperty('--columns', String(columns));
+        layout.style.setProperty('--cover-width', `${Math.floor(width)}px`);
+    }
+
+    fitCovers();
+    window.addEventListener('resize', fitCovers);
+    document.fonts.ready.then(fitCovers);
 
     // Return the main webpage to the top
     function scrollPageToTop() {
@@ -265,19 +313,28 @@ const perRow = Math.ceil(entries.length / rows);
         --sl-content-width: 90rem;
     }
 
+    /* A shorter title area leaves more room for the covers */
+    :global(:root:has(.game-layout) .content-panel) {
+        padding-block: 0.75rem;
+    }
+
     /* Create two-panel layout */
     .game-layout {
         display: grid;
-        grid-template-columns: minmax(15rem, 17vw) minmax(0, 1fr);
+        grid-template-columns: auto minmax(0, 1fr);
         gap: 1rem;
         align-items: start;
+        margin-top: 0;
     }
 
-    /* Left Sidebar */
+    /* Left Sidebar: stays in place while the review scrolls */
     .game-sidebar {
         position: sticky;
-        top: 5.5rem;
-        max-height: calc(100vh - 2rem);
+        top: calc(var(--sl-nav-height) + 1rem);
+    }
+
+    .game-sidebar.scrolls {
+        max-height: calc(100vh - var(--sl-nav-height) - 2rem);
         overflow-y: auto;
         scrollbar-width: thin;
         scrollbar-color: var(--sl-color-gray-4) transparent;
@@ -286,15 +343,14 @@ const perRow = Math.ceil(entries.length / rows);
     /* Game Cover Grid */
     .game-list {
         display: grid;
-        grid-template-columns: repeat(2, minmax(0, 1fr));
-        gap: 0.25rem;
-		padding: 0.5rem;
+        grid-template-columns: repeat(var(--columns, 3), var(--cover-width, 5rem));
+        gap: 0.4rem;
+        padding: 0.5rem;
     }
 
     .game-covers {
         display: block;
         min-width: 0;
-        overflow: hidden;
         border: 2px solid var(--sl-color-gray-5);
         border-radius: 2.5%;
         color: var(--sl-color-text);
@@ -306,13 +362,19 @@ const perRow = Math.ceil(entries.length / rows);
         display: block;
         width: 100%;
         height: auto;
+        aspect-ratio: 264 / 374;
+        object-fit: cover;
     }
 
     /* Highlight the selected game and hovered covers */
     .game-covers:hover,
-    .game-covers:focus-visible,
-    .game-covers.active {
+    .game-covers:focus-visible {
         border-color: var(--sl-color-text-accent) !important;
+    }
+
+    .game-covers.active {
+        border-color: var(--sl-color-white) !important;
+        outline: 2px solid var(--sl-color-white);
     }
 
     /* Missing cover placeholders */
@@ -320,26 +382,30 @@ const perRow = Math.ceil(entries.length / rows);
         display: grid;
         place-items: center;
         width: 100%;
-        aspect-ratio: 187 / 224;
-        padding: 0.5rem;
+        aspect-ratio: 264 / 374;
+        overflow: hidden;
+        padding: 0.25rem;
+        font-size: var(--sl-text-2xs);
         text-align: center;
         background: var(--sl-color-gray-6);
     }
 
-    /* Right review panel */
+    /* Right review panel, bordered like the year blocks on the games page */
     .thoughts-panel {
         position: relative;
         min-width: 0;
-        --review-padding: 3rem;
+        margin-top: 0;
+        --review-padding: 2rem;
         padding: var(--review-padding);
-        border: 2px solid var(--sl-color-gray-5);
-		overflow: clip;
+        border: 2px solid var(--sl-color-gray-6);
+        overflow: clip;
     }
 
     /* Review heading */
     .game-thoughts h2 {
         margin-top: 0;
         margin-bottom: 0.5rem;
+        font-size: var(--sl-text-3xl);
         color: var(--sl-color-white);
     }
 
@@ -356,6 +422,7 @@ const perRow = Math.ceil(entries.length / rows);
 
     /* Fade transition between reviews */
     .game-thoughts {
+        margin-top: 0;
         transition:
             opacity 250ms ease,
             visibility 0s linear 250ms;
@@ -390,24 +457,16 @@ const perRow = Math.ceil(entries.length / rows);
         /* Convert the sidebar into a horizontal scrolling strip */
         .game-sidebar {
             position: static;
-            max-height: none;
             overflow-x: auto;
-            overflow-y: hidden;
         }
 
         .game-list {
             display: flex;
             width: max-content;
-            gap: 0.25rem;
-            padding-bottom: 0.5rem;
         }
 
         .game-covers {
-            flex: 0 0 6.5rem;
-        }
-
-        .thoughts-panel {
-            width: 100%;
+            flex: 0 0 5.5rem;
         }
     }
 
