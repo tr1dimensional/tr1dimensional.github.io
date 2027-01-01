@@ -19,7 +19,10 @@ export default defineConfig({
 			// Removes the left sidebar
 			routeMiddleware: './src/routeData.ts',
 			// Replaces the standard header with our own
-			components: { Header: './src/components/Header.astro' },
+			components: {
+				Header: './src/components/Header.astro',
+				Footer: './src/components/Footer.astro',
+			},
 			customCss: ['@fontsource-variable/inter', '@fontsource-variable/space-grotesk', './src/styles/custom.css'],
 		}),
 	],

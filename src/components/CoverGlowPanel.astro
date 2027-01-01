@@ -1,0 +1,53 @@
+---
+// Tints only the review panel with the selected cover's colours
+---
+
+<script>
+	import { watchCoverColours } from '../lib/coverColours';
+	watchCoverColours();
+</script>
+
+<style is:global>
+	@property --cover-1 {
+		syntax: '<color>';
+		inherits: true;
+		initial-value: transparent;
+	}
+	@property --cover-2 {
+		syntax: '<color>';
+		inherits: true;
+		initial-value: transparent;
+	}
+
+	/* How strong the tint is. Raise for more colour, lower for less */
+	:root {
+		--wash-strength: 15%; /* colour at the top */
+		--wash-tail: 0%; /* colour that carries on down the whole review */
+	}
+	:root[data-theme='light'] {
+		--wash-strength: 10%;
+		--wash-tail: 0%;
+	}
+
+	/* Stronger colour at the top, settling into a faint tint all the way down */
+	body .game-layout .thoughts-panel {
+		background:
+			radial-gradient(60rem 70rem at 0% 0%, color-mix(in srgb, var(--cover-1) var(--wash-strength), transparent), transparent),
+			radial-gradient(50rem 60rem at 100% 0%, color-mix(in srgb, var(--cover-2) var(--wash-strength), transparent), transparent),
+			linear-gradient(
+				to bottom,
+				color-mix(in srgb, var(--cover-1) var(--wash-tail), transparent),
+				color-mix(in srgb, var(--cover-2) var(--wash-tail), transparent)
+			);
+		border-color: color-mix(in srgb, var(--cover-1) 40%, var(--sl-color-gray-6));
+		transition:
+			--cover-1 0.6s ease,
+			--cover-2 0.6s ease;
+	}
+
+	@media (prefers-reduced-motion: reduce) {
+		body .game-layout .thoughts-panel {
+			transition: none;
+		}
+	}
+</style>

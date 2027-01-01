@@ -5,6 +5,7 @@ import { Image } from 'astro:assets';
 import { getGamesByYear, OLDEST_YEAR } from '../../lib/games';
 import Slideshows from '../../components/Slideshows.astro';
 import GameLinks from '../../components/GameLinks.astro';
+import CoverGlow from '../../components/CoverGlowPanel.astro';
 
 // Creates one page for every year that has at least one game in the database.
 export async function getStaticPaths() {
@@ -25,7 +26,7 @@ const completionLabels = {
     complete: 'Completed',
     progress: 'In progress',
     backlog: 'Backlog',
-	finished: "Finished",
+    finished: 'Finished',
 };
 
 ---
@@ -74,14 +75,16 @@ const completionLabels = {
                     id={id}
                     class:list={["game-thoughts", {active: index === 0}]}
                 >
-                    <h2>{data.title}</h2>
-                    <p class="game-metadata">
-                        {[
-                            data.completion && completionLabels[data.completion],
-                            data.platform != null && data.platform,
-                            data.rating != null && `${data.rating}/10`,
-                        ].filter(Boolean).join(" · ")}
-                    </p>
+                    <header class="review-header not-content">
+                        <h2>{data.title}</h2>
+                        <ul class="game-metadata">
+                            {[
+                                data.platform,
+                                data.completion && completionLabels[data.completion],
+                                data.rating != null && `${data.rating}/10`,
+                            ].filter(Boolean).map((item) => <li>{item}</li>)}
+                        </ul>
+                    </header>
                     <Content />
                 </article>
             ))}
@@ -90,6 +93,7 @@ const completionLabels = {
 
     <Slideshows />
     <GameLinks />
+    <CoverGlow />
 </StarlightPage>
 
 
@@ -402,16 +406,31 @@ const completionLabels = {
         overflow: clip;
     }
 
-    /* Review heading */
-    .game-thoughts h2 {
-        margin-top: 0;
-        margin-bottom: 0.5rem;
+    /* Title on the left, details in the top right corner */
+    .review-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 1rem;
+        margin-bottom: 1.5rem;
+    }
+
+    .review-header h2 {
+        min-width: 0;
+        margin: 0;
         font-size: var(--sl-text-3xl);
+        line-height: 1.2;
         color: var(--sl-color-white);
     }
 
-    /* Game metadata */
     .game-metadata {
+        flex-shrink: 0;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        text-align: right;
+        font-size: var(--sl-text-sm);
+        line-height: 1.5;
         color: var(--sl-color-gray-2);
     }
 
@@ -453,6 +472,14 @@ const completionLabels = {
     @media (max-width: 60rem) {
         .game-layout {
             grid-template-columns: minmax(0, 1fr);
+        }
+
+        .review-header {
+            flex-direction: column;
+        }
+
+        .game-metadata {
+            text-align: left;
         }
 
         /* Convert the sidebar into a horizontal scrolling strip */
