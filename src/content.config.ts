@@ -12,7 +12,7 @@ const games = defineCollection({
 			developer: z.union([z.string(), z.array(z.string())]).nullish(),
 			publisher: z.union([z.string(), z.array(z.string())]).nullish(),
 			released: z.number().nullish(),
-			completion: z.enum(['100%', 'backlog', 'progress', 'complete']).nullish(),
+			completion: z.enum(['100%', 'backlog', 'progress', 'complete', 'finished']).nullish(),
 			started: z.date().nullish(),
 			finished: z.number().nullish(),
 			order: z.number().nullish(),

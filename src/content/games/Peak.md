@@ -11,7 +11,7 @@ cover: ./images/peak.jpg
 platform: Steam
 rating:
 order: 130
-thoughts?: false
+thoughts?: true
 rank: 0
 ---
 > [!collage] big-left
@@ -19,4 +19,4 @@ rank: 0
 > ![](images/PEAK/PEAKING.jpg)
 > ![](images/PEAK/PEAKING3.jpg)
 
-Started the climb a bit late to this game, though nonetheless the summit proved  aworthy challenge! Would admittedly like to 100% complete the achievements for this game, though the large quantity of multiplayer-exclusive achievements means that it will probably be something I revisit at a later date once the game has finished updating.
+Started the climb a bit late to this game, though nonetheless the summit proved a nice challenge to overcome! Definitely had some great evenings playing this game, whether the runs were successful or not. I would admittedly like to 100% complete the achievements for this game, though the large quantity of multiplayer-exclusive achievements means that it will probably be something I revisit at a later date once the game has finished updating, or if I'm able to dedicate proper time them.
