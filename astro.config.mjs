@@ -13,6 +13,7 @@ export default defineConfig({
 				dark: './src/assets/LogoWhite.png',   // shown in dark mode (use a light logo)
 				replacesTitle: true,
 			},
+			favicon: '/LogoWhite.png',
 			// Removes the "On this page" contents list
 			tableOfContents: false,
 			// Removes the left sidebar

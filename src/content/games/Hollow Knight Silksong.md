@@ -150,4 +150,8 @@ Court of Craws/Crawfather - 0
 
 All in all, Hollow Knight: Silksong is a game that I'll be returning to constantly in the future, it's a tightly-designed game that really feels like every decision made was unashamedly made by Team Cherry to alignment with their vision of the final product, and to that end I can say that it's my favourite game of all time. Of course, I'll also be returning to play all the DLCs that drop in the future, so I'm looking forward to seeing what else they have in store for us!
 
-As of writing this, the Steel Soul achievements are the last once I need for 100% completion, and once I have done them I'll update this.
+**31/12/2026 Edit**: Right before the new year, I acquired the final Steel Soul achievements to truly obtain 100% completion for the game. It was such a worthwhile experience, and definitely a worthy challenge!
+
+> [!collage]
+> ![Very satisfying.](images/Hollow%20Knight%20Silksong/SteelSoul2.jpg)
+> ![Thank you Team Cherry!](images/Hollow%20Knight%20Silksong/SteelSoul1.jpg)

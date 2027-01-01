@@ -3,7 +3,7 @@ import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
 import { getCollection } from 'astro:content';
 
 // Paste your Apps Script web app address here
-const SCRIPT_URL = 'https://script.google.com/macros/s/YOUR_ID/exec';
+const SCRIPT_URL = "https://script.google.com/macros/s/AKfycbyReWbEvkNEis27v2J1YiiF_OepCen0hV0HegBl-izSicas7frAmHQsYGeDuKapBajE8Q/exec";
 
 const notes = await getCollection('guestbook');
 notes.sort((a, b) => b.data.date.getTime() - a.data.date.getTime());
@@ -21,12 +21,16 @@ const formatDate = (date: Date) =>
 			<input name="name" maxlength="40" autocomplete="nickname" />
 		</label>
 		<label>
+			Have a website? Link it here! (optional)
+			<input name="link" inputmode="url" maxlength="200" autocomplete="url" placeholder="example.com" />
+		</label>
+		<label>
 			Message
 			<textarea name="message" rows="5" maxlength="500" required></textarea>
 		</label>
 		<input class="trap" name="website" tabindex="-1" autocomplete="off" aria-hidden="true" />
 		<p class="privacy">
-			Messages are stored in a Google Sheet. Approved messages are published here with your name.
+			Submitted messages will be added here after being approved.
 		</p>
 		<button type="submit">Submit</button>
 		<p class="status" role="status"></p>
@@ -36,7 +40,14 @@ const formatDate = (date: Date) =>
 		{notes.map((note) => (
 			<article class="note">
 				<p class="message">{note.body?.trim()}</p>
-				<p class="author">{note.data.name}<br />{formatDate(note.data.date)}</p>
+				<p class="author">
+					{note.data.link ? (
+						<a href={note.data.link} rel="nofollow ugc noopener noreferrer">{note.data.name}</a>
+					) : (
+						note.data.name
+					)}
+					<br />{formatDate(note.data.date)}
+				</p>
 			</article>
 		))}
 	</div>

@@ -33,6 +33,7 @@ const guestbook = defineCollection({
 	schema: z.object({
 		name: z.string(),
 		date: z.date(),
+		link: z.url({ protocol: /^https?$/ }).nullish(),
 	}),
 });
 
