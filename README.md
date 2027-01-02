@@ -1,49 +1,48 @@
-# Starlight Starter Kit: Basics
+# TriDimensional
 
-[![Built with Starlight](https://astro.badg.es/v2/built-with-starlight/tiny.svg)](https://starlight.astro.build)
+My website: https://tr1dimensional.github.io/ (built with Astro and Starlight).
 
+## Commands
+
+| Command           | Action                               |
+| ----------------- | ------------------------------------ |
+| `npm install`     | Install dependencies                 |
+| `npm run dev`     | Preview while editing                |
+| `npm run build`   | Build the site into `dist/`          |
+
+## Where to change things
+
+| What                               | File                                   |
+| ---------------------------------- | -------------------------------------- |
+| Colours (background, header, text) and fonts | `src/styles/theme.css`       |
+| Home page words and boxes          | `src/components/Home.astro`            |
+| Header links                       | `src/components/Header.astro`          |
+| Page wipe speed, opacity, cell size | `src/lib/wipe.ts`                      |
+| ASCII background patterns          | `src/lib/ascii.ts`                     |
+| Reviews                            | `src/content/games/*.md`               |
+
+## Layout of `src`
+
+- `pages/`, `components/`: what is on each page
+- `lib/`: scripts that run in the browser, plus `games.ts` for reading the reviews
+- `styles/`: `theme` (colours, fonts), `base` (text, header, wipe), `boxes`, `covers`,
+  `player`, and `reviews` + `media` for the year pages
+
+## Boxes and ASCII backgrounds (any page)
+
+```astro
+<div class="box">A dashed box</div>
+
+<div class="box" data-ascii="waves" data-ascii-colour="--sl-color-text-accent">
+	A box with a moving background
+</div>
 ```
-npm create astro@latest -- --template starlight
-```
 
-> 🧑‍🚀 **Seasoned astronaut?** Delete this file. Have fun!
+Patterns: `wash`, `waves`, `ring`, `image` (with `data-ascii-src="/picture.png"`).
+Optional: `data-ascii-strength` (0 to 1), `data-ascii-size` (pixels) and
+`data-ascii-animate` (makes a `wash` drift gently).
 
-## 🚀 Project Structure
+The header's motion switch stops all CSS animation. New scripts that animate should
+check `reducedMotion()` from `src/lib/motion.ts`.
 
-Inside of your Astro + Starlight project, you'll see the following folders and files:
-
-```
-.
-├── public/
-├── src/
-│   ├── assets/
-│   ├── content/
-│   │   └── docs/
-│   └── content.config.ts
-├── astro.config.mjs
-├── package.json
-└── tsconfig.json
-```
-
-Starlight looks for `.md` or `.mdx` files in the `src/content/docs/` directory. Each file is exposed as a route based on its file name.
-
-Images can be added to `src/assets/` and embedded in Markdown with a relative link.
-
-Static assets, like favicons, can be placed in the `public/` directory.
-
-## 🧞 Commands
-
-All commands are run from the root of the project, from a terminal:
-
-| Command                   | Action                                           |
-| :------------------------ | :----------------------------------------------- |
-| `npm install`             | Installs dependencies                            |
-| `npm run dev`             | Starts local dev server at `localhost:4321`      |
-| `npm run build`           | Build your production site to `./dist/`          |
-| `npm run preview`         | Preview your build locally, before deploying     |
-| `npm run astro ...`       | Run CLI commands like `astro add`, `astro check` |
-| `npm run astro -- --help` | Get help using the Astro CLI                     |
-
-## 👀 Want to learn more?
-
-Check out [Starlight’s docs](https://starlight.astro.build/), read [the Astro documentation](https://docs.astro.build), or jump into the [Astro Discord server](https://astro.build/chat).
+In `.astro` files there is also `<Panel title="..." ascii="waves">`, a box with a title.

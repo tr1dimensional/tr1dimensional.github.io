@@ -1,0 +1,210 @@
+---
+// The boxes on the home page. Edit the words here
+import { getCollection } from 'astro:content';
+import Panel from './Panel.astro';
+import CoverArt from './CoverArt.astro';
+import { getGamesByYear, gameUrl } from '../lib/games';
+
+const languages = ['Python', 'MATLAB', 'JavaScript'];
+const motto = 'I like to 100% games that I think are pretty neat.';
+
+const played = (await getGamesByYear()).flatMap(([, games]) => games);
+const completed = played.filter((game) => game.data.completion === '100%').length;
+
+// Games with a rank from 1 to 2 (including 1.1 and so on) go into the draw.
+// Four covers and four tracks are picked at random each time the page is opened
+const SHOWN = 4;
+const pool = (await getCollection('games', ({ data }) => data.rank != null && data.rank >= 1 && data.rank <= 2))
+	.sort((a, b) => a.data.title.localeCompare(b.data.title));
+const tracks = pool.filter((game) => game.data.track);
+
+const note = (await getCollection('guestbook')).sort((a, b) => b.data.date.getTime() - a.data.date.getTime())[0];
+---
+
+<div class="home not-content" data-ascii="wash" data-ascii-animate data-ascii-strength=0.4>
+	<Panel title="Video Game Log" colour="#e7c93f" class="full">
+		<div class="covers" data-pick={SHOWN}>
+			{pool.map((game) => <CoverArt game={game} href={gameUrl(game) ?? '/games/'} loading="lazy" hidden />)}
+		</div>
+		<p>{played.length} games logged, {completed} of them at 100%.</p>
+		<a href="/games/">Open the game log ↗</a>
+	</Panel>
+
+	<!-- <Panel title="Programming" colour="#7fc8d6" class="half" ascii="waves" strength={0.35}>
+		<ul class="languages">
+			{languages.map((language) => <li>{language}</li>)}
+		</ul>
+	</Panel> -->
+
+	<Panel title="Game Music" colour="#c7a6e8" class="full">
+		<ul class="tracks" data-pick={SHOWN}>
+			{tracks.map((game) => (
+				<li hidden>
+					<button
+						type="button"
+						class="text-button"
+						data-track={game.data.track}
+						data-track_name={game.data.track_name}
+						data-title={game.data.title}
+					>
+						♫ {game.data.track_name ?? game.data.title}
+					</button>
+					<a href={gameUrl(game) ?? '/games/'}>{game.data.title}</a>
+				</li>
+			))}
+		</ul>
+	</Panel>
+
+	<!-- <Panel title="Engineering Projects" colour="#8fd6a8" class="third">
+		<div class="art" data-ascii="ring" data-ascii-colour="--box-colour" data-ascii-strength="0.9" data-ascii-size="11" style="--box-colour: #8fd6a8" aria-hidden="true"></div>
+		<p>Write-ups are on the way.</p>
+	</Panel>
+
+	<Panel title="Motto" colour="#d9b38c" class="third" ascii="wash" strength={0.16}>
+		<p class="motto">{motto}</p>
+	</Panel> -->
+
+	<Panel title="Guestbook" colour="#e89aa8" class="full">
+		{note && (
+			<blockquote>
+				<p>{note.body?.trim()}</p>
+				<footer>{note.data.name}</footer>
+			</blockquote>
+		)}
+		<a href="/guestbook/">Leave a message ↗</a>
+	</Panel>
+</div>
+
+<script>
+	import { onPage } from '../lib/onPage';
+
+	// In each [data-pick] list, shows that many items chosen at random
+	onPage(() => {
+		document.querySelectorAll<HTMLElement>('[data-pick]').forEach((list) => {
+			const items = [...list.children] as HTMLElement[];
+			// Shuffle, so every game has the same chance
+			for (let i = items.length - 1; i > 0; i--) {
+				const j = Math.floor(Math.random() * (i + 1));
+				[items[i], items[j]] = [items[j], items[i]];
+			}
+			items.forEach((item, i) => (item.hidden = i >= Number(list.dataset.pick)));
+			list.append(...items);
+		});
+	});
+</script>
+
+<style is:global>
+	/* A wider page with a shorter title area, on the home page only */
+	:root:has(.home) {
+		--sl-content-width: 75rem;
+	}
+	:root:has(.home) .hero {
+		padding-block: 1rem;
+	}
+
+	.home {
+		display: grid;
+		grid-template-columns: repeat(6, minmax(0, 1fr));
+		gap: 1.75rem 1.25rem;
+	}
+	.home .panel {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+		padding-top: 1.75rem;
+		font-family: var(--sl-font-mono);
+		font-size: var(--sl-text-sm);
+	}
+	.home [hidden] {
+		display: none;
+	}
+	.home p,
+	.home ul,
+	.home blockquote {
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+	.home .half {
+		grid-column: span 3;
+	}
+	.home .third {
+		grid-column: span 2;
+	}
+	.home .full {
+		grid-column: 1 / -1;
+	}
+	.home .panel > :last-child {
+		margin-top: auto;
+	}
+	.home .covers {
+		display: flex;
+		flex: 1;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		padding-block: 0.75rem; /* room for the gold glow */
+	}
+	.home .covers .cover-card {
+		flex: 0 1 7rem;
+	}
+	.home .art {
+		flex: 1;
+		min-height: 13rem;
+	}
+	.home .languages {
+		display: flex;
+		flex: 1;
+		flex-wrap: wrap;
+		align-items: center;
+		justify-content: center;
+		gap: 1rem;
+		min-height: 11rem;
+	}
+	.home .languages li {
+		padding: 0.5rem 1rem;
+		border: 1px solid var(--box-colour);
+		background: var(--sl-color-bg);
+		font-size: var(--sl-text-xl);
+	}
+	.home .tracks {
+		display: flex;
+		flex-direction: column;
+		gap: 0.75rem;
+	}
+	.home .tracks .text-button {
+		width: 100%;
+	}
+	.home .tracks a {
+		display: block;
+		font-size: var(--sl-text-xs);
+	}
+	.home .motto {
+		margin-block: auto;
+		min-height: 8rem;
+		display: grid;
+		place-items: center;
+		text-align: center;
+		font-size: var(--sl-text-2xl);
+		color: var(--sl-color-white);
+		text-shadow: 0 0 0.5rem var(--sl-color-bg);
+	}
+	.home blockquote {
+		border: 0;
+		white-space: pre-wrap;
+	}
+	.home blockquote footer {
+		margin: 0.5rem 0 0;
+		padding: 0;
+		border: 0;
+		text-align: left;
+		color: var(--sl-color-gray-3);
+	}
+
+	@media (max-width: 60rem) {
+		.home .half,
+		.home .third {
+			grid-column: 1 / -1;
+		}
+	}
+</style>

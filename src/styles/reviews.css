@@ -1,0 +1,154 @@
+/* The year pages (/games/2026/ and so on) */
+/* Use greater proportion of page width */
+:root:has(.game-layout) {
+	--sl-content-width: 90rem;
+}
+
+/* A shorter title area leaves more room for the covers */
+:root:has(.game-layout .content-panel) {
+	padding-block: 0.75rem;
+}
+
+/* Create two-panel layout */
+.game-layout {
+	display: grid;
+	grid-template-columns: auto minmax(0, 1fr);
+	gap: 1rem;
+	align-items: start;
+	margin-top: 0;
+}
+
+/* Left Sidebar: stays in place while the review scrolls */
+.game-sidebar {
+	position: sticky;
+	top: calc(var(--sl-nav-height) + 1rem);
+}
+
+.game-sidebar.scrolls {
+	max-height: calc(100vh - var(--sl-nav-height) - 2rem);
+	overflow-y: auto;
+	scrollbar-width: thin;
+	scrollbar-color: var(--sl-color-gray-4) transparent;
+}
+
+/* Game Cover Grid */
+.game-list {
+	display: grid;
+	grid-template-columns: repeat(var(--columns, 3), var(--cover-width, 5rem));
+	gap: 0.4rem;
+	padding: 0.5rem;
+}
+
+.game-list .cover-card {
+	width: auto;
+	transition: border-color 0.2s ease;
+}
+.game-list .cover-card.active {
+	border-color: var(--sl-color-white);
+	outline: 2px solid var(--sl-color-white);
+}
+
+/* Right review panel, a .box with a cover-coloured edge */
+.thoughts-panel {
+	--review-padding: 2rem;
+	--box-colour: color-mix(in srgb, var(--cover-1, transparent) 45%, var(--sl-color-gray-6));
+	padding: var(--review-padding);
+	overflow: clip;
+}
+
+/* Title on the left, details in the top right corner */
+.review-header {
+	display: flex;
+	justify-content: space-between;
+	align-items: flex-start;
+	gap: 1rem;
+	margin-bottom: 1.5rem;
+}
+
+.review-header h2 {
+	min-width: 0;
+	margin: 0;
+	font-size: var(--sl-text-3xl);
+	line-height: 1.2;
+	color: var(--sl-color-white);
+}
+
+.game-metadata {
+	flex-shrink: 0;
+	font-family: var(--sl-font-mono);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	text-align: right;
+	font-size: var(--sl-text-sm);
+	line-height: 1.5;
+	color: var(--sl-color-gray-2);
+}
+
+/* Prevent review images overflowing the panel */
+.game-thoughts img {
+	max-width: 100%;
+	height: auto;
+}
+
+/* Fade transition between reviews */
+.game-thoughts {
+	margin-top: 0;
+	transition:
+		opacity 250ms ease,
+		visibility 0s linear 250ms;
+}
+
+/* Hide inactive reviews without affecting panel height */
+.game-thoughts:not(.active) {
+	position: absolute;
+	inset: var(--review-padding);
+	opacity: 0;
+	visibility: hidden;
+	pointer-events: none;
+}
+
+/* Display and fade in the active review */
+.game-thoughts.active {
+	position: relative;
+	opacity: 1;
+	visibility: visible;
+	pointer-events: auto;
+	transition:
+		opacity 250ms ease,
+		visibility 0s;
+}
+
+/* One-column layout on narrow screens */
+@media (max-width: 60rem) {
+	.game-layout {
+		grid-template-columns: minmax(0, 1fr);
+	}
+
+	.review-header {
+		flex-direction: column;
+	}
+
+	.game-metadata {
+		text-align: left;
+	}
+
+	/* Convert the sidebar into a horizontal scrolling strip */
+	.game-sidebar {
+		position: static;
+		overflow-x: auto;
+	}
+
+	.game-list {
+		display: flex;
+		width: max-content;
+	}
+
+	.game-list .cover-card {
+		flex: 0 0 5.5rem;
+	}
+}
+
+.track-button {
+	margin-bottom: 1.5rem;
+}

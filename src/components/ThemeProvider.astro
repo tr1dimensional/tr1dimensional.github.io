@@ -1,8 +1,31 @@
 ---
-// Dark mode only for now. To bring back light mode, remove the ThemeProvider
-// and ThemeSelect lines from astro.config.mjs
+// Sets the theme and motion preference before the page is drawn.
+// Dark mode only for now. To bring back light mode, delete the data-theme line
+// and remove the ThemeProvider and ThemeSelect lines from astro.config.mjs
 ---
 
 <script is:inline>
-	document.documentElement.dataset.theme = 'dark';
+	(() => {
+		document.documentElement.dataset.theme = 'dark';
+
+		// Keeps the choice if the browser won't store it
+		let current;
+		const apply = () => {
+			let saved;
+			try {
+				saved = localStorage.getItem('motion');
+			} catch {}
+			current =
+				saved ??
+				current ??
+				(matchMedia('(prefers-reduced-motion: reduce)').matches ? 'reduced' : 'full');
+			document.documentElement.dataset.motion = current;
+		};
+		apply();
+		// A page change replaces the attributes on <html>
+		document.addEventListener('astro:before-swap', (event) => {
+			current = document.documentElement.dataset.motion;
+			event.newDocument.documentElement.dataset.motion = current;
+		});
+	})();
 </script>

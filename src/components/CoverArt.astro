@@ -1,0 +1,31 @@
+---
+// One game cover, with the gold glow if it's 100% completed.
+// It's a link if you give it an href
+import { Image } from 'astro:assets';
+import type { Game } from '../lib/games';
+
+interface Props {
+	game: Game;
+	href?: string;
+	width?: number;
+	loading?: 'eager' | 'lazy';
+	[attribute: string]: unknown;
+}
+
+const { game, href, width = 360, loading = 'eager', class: extra, ...rest } = Astro.props;
+const { title, cover, completion } = game.data;
+const Tag = href ? 'a' : 'span';
+---
+
+<Tag
+	href={href}
+	title={title}
+	class:list={['cover-card', extra as string, { 'full-completion': completion === '100%' }]}
+	{...rest}
+>
+	{cover ? (
+		<Image src={cover} alt={title} width={width} loading={loading} />
+	) : (
+		<span class="no-cover">{title}</span>
+	)}
+</Tag>

@@ -1,31 +1,26 @@
 ---
 // Makes links to another game's .md file point to its review on the site
-import { getGamesByYear, getBacklog } from '../lib/games';
-
-const fileName = (path: string) => path.split('/').pop()!.toLowerCase();
+import { getCollection } from 'astro:content';
+import { gameUrl } from '../lib/games';
 
 const links: Record<string, string> = {};
-for (const [year, games] of await getGamesByYear()) {
-	for (const game of games) {
-		links[fileName(game.filePath!)] = `/games/${year}/#${game.id}`;
-	}
-}
-// Backlog games have no review yet, so they link to the games page
-for (const game of await getBacklog()) {
-	links[fileName(game.filePath!)] = '/games/';
+for (const game of await getCollection('games')) {
+	// Backlog games have no review yet, so they link to the games page
+	links[game.filePath!.split('/').pop()!.toLowerCase()] = gameUrl(game) ?? '/games/';
 }
 ---
 
 <div id="game-links" data-links={JSON.stringify(links)} hidden></div>
 
 <script>
-	// Runs on first load and again after every page change
-	document.addEventListener('astro:page-load', () => {
+	import { onPage } from '../lib/onPage';
+
+	onPage(() => {
 		const data = document.getElementById('game-links');
 		if (!data) return;
 		const links = JSON.parse(data.dataset.links!);
 
-		document.querySelectorAll<HTMLAnchorElement>('article a[href]').forEach((link) => {
+		document.querySelectorAll<HTMLAnchorElement>('.game-thoughts a[href]').forEach((link) => {
 			const href = link.getAttribute('href')!;
 			// Leave links to other websites alone
 			if (/^[a-z]+:/i.test(href)) return;

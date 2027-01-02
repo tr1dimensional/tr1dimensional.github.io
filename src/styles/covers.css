@@ -1,0 +1,111 @@
+/* Game covers, used by the home, games and year pages */
+
+.cover-card {
+	display: block;
+	flex: none;
+	width: 7rem;
+	min-width: 0;
+	margin: 0;
+	border: 2px solid var(--sl-color-gray-5);
+	color: var(--sl-color-text);
+	text-decoration: none;
+}
+a.cover-card:hover,
+a.cover-card:focus-visible {
+	border-color: var(--sl-color-text-accent);
+}
+.cover-card img,
+.no-cover {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 264 / 374;
+	object-fit: cover;
+}
+.no-cover {
+	display: grid;
+	place-items: center;
+	overflow: hidden;
+	padding: 0.25rem;
+	font-size: var(--sl-text-2xs);
+	text-align: center;
+	background: var(--sl-color-gray-6);
+}
+.cover-row {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 0.8rem;
+}
+
+/* Gold glow around 100% completed games. Its colours are in theme.css */
+/* The class goes on the element around a cover, not on the image itself */
+.full-completion {
+	position: relative;
+	outline: 3px solid var(--glow-rim);
+	outline-offset: -1px;
+	box-shadow:
+		0 0 6px 3px rgb(var(--glow-rgb) / 0.8),
+		0 0 16px 6px rgb(var(--glow-rgb) / 0.45);
+}
+
+/* Rays of light behind the cover */
+.full-completion::before {
+	content: '';
+	position: absolute;
+	z-index: -1;
+	inset: -22% -30%;
+	pointer-events: none;
+	background: repeating-conic-gradient(
+		transparent 0deg,
+		rgb(var(--glow-rgb) / 0.85) 3deg,
+		transparent 6deg,
+		transparent 9deg,
+		rgb(var(--glow-rgb) / 0.5) 11deg,
+		transparent 14deg,
+		transparent 20deg
+	);
+	-webkit-mask-image: radial-gradient(closest-side, #000 55%, transparent);
+	mask-image: radial-gradient(closest-side, #000 55%, transparent);
+	opacity: 0.8;
+}
+
+/* Twinkling stars on top of the cover */
+.full-completion::after {
+	content: '';
+	position: absolute;
+	inset: 0;
+	pointer-events: none;
+	background:
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff6c8' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z'/%3E%3C/svg%3E") 18% 22% / 14% no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff6c8' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z'/%3E%3C/svg%3E") 80% 38% / 10% no-repeat,
+		url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath fill='%23fff6c8' d='M10 0Q11 9 20 10Q11 11 10 20Q9 11 0 10Q9 9 10 0Z'/%3E%3C/svg%3E") 62% 84% / 16% no-repeat;
+	opacity: 0.75;
+}
+
+.full-completion::before {
+	animation: ray-flicker 3s ease-in-out infinite alternate;
+}
+.full-completion::after {
+	animation: twinkle 3s ease-in-out infinite;
+}
+
+@keyframes ray-flicker {
+	from {
+		opacity: 0.55;
+		transform: scale(0.90);
+	}
+	to {
+		opacity: 0.8;
+		transform: scale(1.00);
+	}
+}
+
+@keyframes twinkle {
+	0%, 100% {
+		opacity: 0;
+	}
+	50% {
+		opacity: 0.9;
+	}
+}

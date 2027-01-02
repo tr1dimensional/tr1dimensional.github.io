@@ -1,0 +1,30 @@
+---
+// A titled box for grid layouts, with an optional ASCII background.
+// See lib/ascii.ts for the patterns
+interface Props {
+	title: string;
+	colour?: string;
+	ascii?: 'wash' | 'waves' | 'ring' | 'image';
+	strength?: number;
+	images?: string[];
+	size?: number;
+	animate?: boolean;
+	class?: string;
+}
+
+const { title, colour = '#8b93a7', ascii, strength, images, size, animate, class: extra } = Astro.props;
+---
+
+<section
+	class:list={['box', 'panel', extra]}
+	style={`--box-colour: ${colour}`}
+	data-ascii={ascii}
+	data-ascii-colour={ascii ? '--box-colour' : undefined}
+	data-ascii-strength={strength}
+	data-ascii-src={images?.join('|')}
+	data-ascii-size={size}
+	data-ascii-animate={animate}
+>
+	<h2 class="box-title">{title}</h2>
+	<slot />
+</section>

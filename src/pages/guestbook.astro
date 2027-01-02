@@ -18,7 +18,7 @@ const formatDate = (date: Date) =>
 		like to leave me a recommendation for what I should play next!
 	</p>
 
-	<form id="guestbook-form" class="not-content" action={SCRIPT_URL} method="post">
+	<form id="guestbook-form" class="box not-content" action={SCRIPT_URL} method="post">
 		<label>
 			Name (optional)
 			<input name="name" maxlength="40" autocomplete="nickname" />
@@ -35,13 +35,13 @@ const formatDate = (date: Date) =>
 		<p class="privacy">
 			Submitted messages will be added here after being approved.
 		</p>
-		<button type="submit">Submit</button>
+		<button class="text-button" type="submit">Submit</button>
 		<p class="status" role="status"></p>
 	</form>
 
 	<div class="notes not-content">
 		{notes.map((note) => (
-			<article class="note">
+			<article class="box note">
 				<p class="message">{note.body?.trim()}</p>
 				<p class="author">
 					{note.data.link ? (
@@ -57,7 +57,9 @@ const formatDate = (date: Date) =>
 </StarlightPage>
 
 <script>
-	document.addEventListener('astro:page-load', () => {
+	import { onPage } from '../lib/onPage';
+
+	onPage(() => {
 		const form = document.querySelector<HTMLFormElement>('#guestbook-form');
 		if (!form) return;
 		const button = form.querySelector('button')!;
@@ -92,7 +94,6 @@ const formatDate = (date: Date) =>
 		gap: 0.75rem;
 		max-width: 30rem;
 		padding: 1.5rem;
-		border: 2px solid var(--sl-color-gray-6);
 	}
 	label {
 		display: flex;
@@ -117,11 +118,6 @@ const formatDate = (date: Date) =>
 	}
 	button {
 		align-self: flex-start;
-		padding: 0.5rem 1.25rem;
-		border: 1px solid var(--sl-color-gray-4);
-		background: transparent;
-		color: var(--sl-color-text);
-		cursor: pointer;
 	}
 	.notes {
 		display: grid;
@@ -134,8 +130,6 @@ const formatDate = (date: Date) =>
 		flex-direction: column;
 		justify-content: space-between;
 		gap: 1rem;
-		padding: 1.25rem;
-		border: 2px solid var(--sl-color-gray-6);
 		background: var(--sl-color-gray-6);
 		overflow-wrap: anywhere;
 	}

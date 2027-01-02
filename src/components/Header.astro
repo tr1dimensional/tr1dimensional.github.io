@@ -1,12 +1,13 @@
 ---
 import SiteTitle from 'virtual:starlight/components/SiteTitle';
 import Search from 'virtual:starlight/components/Search';
-import ThemeSelect from 'virtual:starlight/components/ThemeSelect';
 
 // Add more pages here as the site grows
-const links = [{ href: '/games/', label: 'Video Game Log' },
-			{ href: '/guestbook/', label: 'Guestbook' }
-			];
+const links = [
+	{ href: '/', label: 'Home' },
+	{ href: '/games/', label: 'Video Game Log' },
+	{ href: '/guestbook/', label: 'Guestbook' },
+];
 ---
 
 <div class="bar">
@@ -24,10 +25,12 @@ const links = [{ href: '/games/', label: 'Video Game Log' },
 		</nav>
 	</div>
 	<div class="group">
+		<button type="button" class="motion-toggle text-button" aria-label="Reduce motion" title="Turn animations on or off">
+			<span class="wide-only">motion: </span><span class="narrow-only">fx </span><span class="when-full">on</span><span class="when-reduced">off</span>
+		</button>
 		<div transition:persist="search">
 			<Search />
 		</div>
-		<ThemeSelect />
 	</div>
 </div>
 
@@ -72,16 +75,46 @@ const links = [{ href: '/games/', label: 'Video Game Log' },
 		display: none;
 	}
 
-	/* Phones: tighten spacing and follow the device's light or dark setting */
+	.motion-toggle {
+		white-space: nowrap;
+	}
+	:global(:root:not([data-motion='reduced'])) .when-reduced,
+	:global(:root[data-motion='reduced']) .when-full {
+		display: none;
+	}
+
+	.narrow-only {
+		display: none;
+	}
+
+	/* Phones: smaller logo and spacing, so the links fit */
 	@media (max-width: 30rem) {
 		.group {
-			gap: 0.6rem;
+			gap: 0.5rem;
 		}
-		.theme-sep,
-		.bar :global(starlight-theme-select) {
+		nav a {
+			font-size: var(--sl-text-xs);
+		}
+		.sep,
+		.wide-only {
 			display: none;
+		}
+		.motion-toggle {
+			padding: 0.2rem 0.3rem;
+			font-size: var(--sl-text-2xs);
+		}
+		.narrow-only {
+			display: inline;
+		}
+		nav a::before,
+		nav a::after {
+			display: none;
+		}
+		nav {
+			gap: 0.5rem;
+		}
+		.bar :global(.site-title img) {
+			height: 2.5rem;
 		}
 	}
 </style>
-
- 

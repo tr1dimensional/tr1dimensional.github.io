@@ -58,7 +58,7 @@ function pickColours(image: HTMLImageElement): [string, string] {
 }
 
 // Sets --cover-1 and --cover-2 on the page whenever a different game is selected
-export function watchCoverColours() {
+export function watchCoverColours(signal: AbortSignal) {
 	const list = document.querySelector('.game-list');
 	if (!list) return;
 	let current: HTMLImageElement | null = null;
@@ -81,9 +81,12 @@ export function watchCoverColours() {
 		// Ignore this result if another game has been clicked in the meantime
 		if (image !== current) return;
 		colours.forEach((value, i) => document.documentElement.style.setProperty(`--cover-${i + 1}`, value));
-		document.dispatchEvent(new CustomEvent('covercolours', { detail: colours }));
+		// Tells lib/ascii.ts to redraw with the new colours
+		document.dispatchEvent(new CustomEvent('ascii:repaint'));
 	};
 
-	new MutationObserver(update).observe(list, { subtree: true, attributeFilter: ['class'] });
+	const watcher = new MutationObserver(update);
+	watcher.observe(list, { subtree: true, attributeFilter: ['class'] });
+	signal.addEventListener('abort', () => watcher.disconnect());
 	update();
 }

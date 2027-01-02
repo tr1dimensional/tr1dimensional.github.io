@@ -1,11 +1,14 @@
-// A diagonal band sweeps from the top left to the bottom right: its front edge
-// blanks the screen, then its back edge reveals the new page.
-// The lines inside it turn as each edge passes them.
+// A wipe from top to bottom, made of character cells: each cell blanks with a flash
+// of a line-drawing symbol, then the cells clear again from the top down.
+// The broken, rippled edge is modelled on the page transition at elvismao.com.
+
+import { reducedMotion } from './motion';
 
 const DURATION = 600; // milliseconds for each half
-const LANE = 4; // thickness of the coloured edge
-const CELL = 50; // spacing of the lines
-const OPACITY = 0.95; // background behind the lines: 0 is see-through, 1 is solid
+const CELL = 17; // size of each cell, in pixels
+const BAND = 0.18; // depth of the band of symbols, as a share of the screen
+const SYMBOLS = ['┼', '─', '└', '┐', '╱', '+', '·'];
+const OPACITY = 0.975; // background behind the symbols: 0 is see-through, 1 is solid
 
 // Kept outside <body>, which is replaced on every page change
 const canvas = document.createElement('canvas');
@@ -21,65 +24,71 @@ const ease = (x: number) => {
 	return t * t * (3 - 2 * t);
 };
 
-// Fills the part of the screen before (or after) the 45 degree line x + y = edge
-function region(edge: number, after: boolean, colour: string) {
-	const far = (innerWidth + innerHeight) * 2;
-	context.beginPath();
-	context.moveTo(edge, 0);
-	if (after) {
-		context.lineTo(far, 0);
-		context.lineTo(far, far);
-		context.lineTo(0, far);
-	} else {
-		context.lineTo(0, 0);
+const clamp = (value: number) => Math.min(Math.max(value, 0), 1);
+
+// Each cell's place in the queue, from 0 (first) to 1 (last)
+let cells: { x: number; y: number; turn: number; symbol: string; accent: boolean }[] = [];
+let startY = 0; // the wipe begins just below the header
+
+function layOutCells() {
+	cells = [];
+	startY = Math.round(document.querySelector('.header')?.getBoundingClientRect().bottom ?? 0);
+	const columns = Math.ceil(innerWidth / CELL);
+	const rows = Math.ceil((innerHeight - startY) / CELL);
+	const seed = Math.floor(Math.random() * 100); // a different edge each time
+	for (let row = 0; row < rows; row++) {
+		for (let column = 0; column < columns; column++) {
+			const u = column / columns;
+			const v = row / rows;
+			// Two sets of rings interfering, plus a finer blocky pattern
+			const ripple =
+				(Math.sin(Math.hypot(u - 0.2, (v - 0.3) * 0.65) * 70 + seed) *
+					Math.cos(Math.hypot(u - 0.8, (v - 0.6) * 0.65) * 65) +
+					1) /
+				2;
+			const blocks = (((column + row * 3) ^ (column * 3 - row)) & 31) / 31;
+			cells.push({
+				x: column * CELL,
+				y: startY + row * CELL,
+				// Mostly top to bottom, roughened by the two patterns
+				turn: clamp(v * 0.72 + ripple * 0.18 + blocks * 0.1),
+				symbol: SYMBOLS[(((column + row) ^ (seed + column - row)) & 63) % SYMBOLS.length] ?? '·',
+				accent: ((column ^ row) & 7) < 2,
+			});
+		}
 	}
-	context.lineTo(0, edge);
-	context.closePath();
-	context.fillStyle = colour;
-	context.fill();
 }
 
 function draw(revealing: boolean, progress: number) {
-	const width = innerWidth;
-	const height = innerHeight;
-	const size = width + height;
-	const edge = ease(progress) * (size + LANE);
+	const front = ease(progress) * (1 + BAND);
+	const covered = (turn: number) => (revealing ? turn > front : turn <= front);
 
 	const styles = getComputedStyle(document.documentElement);
 	const colour = (name: string) => styles.getPropertyValue(name).trim();
+	const background = colour('--sl-color-bg');
+	const text = colour('--sl-color-text');
+	const accent = colour('--sl-color-text-accent');
+	const font = colour('--sl-font-mono');
 
-	context.clearRect(0, 0, width, height);
-	context.save();
-	region(revealing ? edge - LANE : edge, revealing, colour('--sl-color-text-accent'));
-	const blank = revealing ? edge : edge - LANE;
-	// Removes the accent colour from the blank part, so it can't show through
-	context.globalCompositeOperation = 'destination-out';
-	region(blank, revealing, '#000');
-	context.globalCompositeOperation = 'source-over';
-	context.globalAlpha = OPACITY;
-	region(blank, revealing, colour('--sl-color-black'));
-	context.globalAlpha = 1;
-	context.clip(); // lines only appear on the blank part
-
-	context.fillStyle = colour('--sl-color-gray-4');
-	context.font = '18px ui-monospace, Consolas, monospace';
+	context.clearRect(0, 0, innerWidth, innerHeight);
 	context.textAlign = 'center';
 	context.textBaseline = 'middle';
-	const ratio = devicePixelRatio || 1;
 
-	for (let y = CELL / 2; y < height; y += CELL) {
-		for (let x = CELL / 2; x < width; x += CELL) {
-			const position = (x + y) / size; // 0 at the top left, 1 at the bottom right
-			const first = revealing ? 1 : ease((edge / size - position) * 2.5);
-			const second = revealing ? ease((edge / size - position) * 2.5) : 0;
-			// Starts across the swipe, turns to point along it, then turns past it
-			const angle = Math.PI * (0.75 - 0.5 * first - 0.5 * second);
-			context.setTransform(ratio, 0, 0, ratio, x * ratio, y * ratio);
-			context.rotate(angle);
-			context.fillText('*', 0, 0);
+	context.font = `${CELL - 1}px ${font}`;
+	for (const cell of cells) {
+		if (!covered(cell.turn)) continue;
+		context.globalAlpha = OPACITY;
+		context.fillStyle = background;
+		context.fillRect(cell.x, cell.y, CELL, CELL);
+		// Symbols show only near the moving edge, fading with distance from it
+		const glow = 1 - clamp(Math.abs(front - cell.turn) / BAND);
+		if (glow > 0) {
+			context.globalAlpha = glow * 0.75;
+			context.fillStyle = cell.accent ? accent : text;
+			context.fillText(cell.symbol, cell.x + CELL / 2, cell.y + CELL / 2);
 		}
 	}
-	context.restore();
+	context.globalAlpha = 1;
 }
 
 function sweep(revealing: boolean) {
@@ -100,11 +109,16 @@ function show() {
 	canvas.width = innerWidth * ratio;
 	canvas.height = innerHeight * ratio;
 	context.setTransform(ratio, 0, 0, ratio, 0, 0);
+	layOutCells();
 	canvas.classList.add('active');
 }
 
+// The first part of an address: '' for home, 'games' for the log and its years
+const section = (address: URL) => address.pathname.split('/')[1] ?? '';
+
 document.addEventListener('astro:before-preparation', (event) => {
-	if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	// Only wipe when moving between sections, not within one
+	if (reducedMotion() || section(event.from) === section(event.to)) return;
 	const load = event.loader;
 	event.loader = async () => {
 		show();

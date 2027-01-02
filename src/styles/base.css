@@ -1,0 +1,88 @@
+/* Typography and the text-style decorations used on every page */
+
+body {
+	font-size: 1.0625rem; /* about 17px */
+}
+
+.site-title img {
+	height: 4rem;
+	width: auto;
+}
+
+h1,
+h2,
+h3,
+h4,
+.site-title,
+header nav a,
+footer {
+	font-family: var(--sl-font-mono);
+}
+
+h1#_top::before {
+	content: '> ';
+	color: var(--sl-color-gray-3);
+}
+h1#_top::after {
+	content: '_';
+	color: var(--sl-color-text-accent);
+}
+/* Box titles have their own style, so they are left out */
+main h2:not(.box-title)::before {
+	content: '## ';
+	color: var(--sl-color-gray-3);
+}
+header nav a::before {
+	content: '[ ';
+}
+header nav a::after {
+	content: ' ]';
+}
+
+hr {
+	border: 0;
+	border-top: 2px dashed var(--sl-color-gray-5);
+}
+
+h1#_top::after {
+	animation: cursor-blink 1.1s steps(1) infinite;
+}
+@keyframes cursor-blink {
+	50% {
+		opacity: 0;
+	}
+}
+
+/* The motion switch (and the device's reduce motion setting) stops every CSS
+   animation and transition, including any added in future */
+:root[data-motion='reduced'] *,
+:root[data-motion='reduced'] *::before,
+:root[data-motion='reduced'] *::after {
+	animation: none !important;
+	transition: none !important;
+	scroll-behavior: auto !important;
+}
+
+/* Keeps the header above the page wipe (the wipe is 1000) */
+.header,
+starlight-menu-button button {
+	z-index: 1001;
+}
+
+/* Page transition: the wipe replaces Astro's usual cross-fade */
+::view-transition-old(root),
+::view-transition-new(root) {
+	animation: none;
+}
+.page-wipe {
+	position: fixed;
+	inset: 0;
+	z-index: 1000;
+	display: none;
+	width: 100vw;
+	height: 100vh;
+	user-select: none;
+}
+.page-wipe.active {
+	display: block;
+}

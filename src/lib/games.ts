@@ -11,6 +11,10 @@ export type StartedGame = Game & { data: { started: Date } };
 const isStarted = (game: Game): game is StartedGame =>
 	game.data.completion !== 'backlog' && game.data.started instanceof Date;
 
+// The year a game is listed under: finished if known, otherwise started
+const yearOf = ({ data }: StartedGame) =>
+	Math.max(data.finished ?? data.started.getUTCFullYear(), OLDEST_YEAR);
+
 // Returns the newest year first, with each year's games in the order you started them
 export async function getGamesByYear() {
 	const games = (await getCollection('games')).filter(isStarted);
@@ -23,8 +27,7 @@ export async function getGamesByYear() {
 
 	const years = new Map<number, StartedGame[]>();
 	for (const game of games) {
-		// Use the finished year if there is one, otherwise the year you started
-		const year = Math.max(game.data.finished ?? game.data.started.getUTCFullYear(), OLDEST_YEAR);
+		const year = yearOf(game);
 		years.set(year, [...(years.get(year) ?? []), game]);
 	}
 	return [...years].sort(([a], [b]) => b - a);
@@ -43,7 +46,5 @@ export async function getFavourites() {
 
 // The address of a game's review. Backlog games don't have one yet
 export function gameUrl(game: Game) {
-	if (!isStarted(game)) return undefined;
-	const year = Math.max(game.data.finished ?? game.data.started.getUTCFullYear(), OLDEST_YEAR);
-	return `/games/${year}/#${game.id}`;
+	return isStarted(game) ? `/games/${yearOf(game)}/#${game.id}` : undefined;
 }

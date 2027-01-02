@@ -65,13 +65,13 @@ function syncPlayers(review: Element) {
 
 export function embedVideos() {
 	// Written as ![caption](link), which also previews in Obsidian
-	document.querySelectorAll<HTMLImageElement>('article img').forEach((image) => {
+	document.querySelectorAll<HTMLImageElement>('.game-thoughts img').forEach((image) => {
 		const address = image.getAttribute('src') ?? '';
 		if (parseYouTube(address)) replaceWithPlayer(image, address, image.alt);
 	});
 
 	// A link on a line of its own
-	document.querySelectorAll<HTMLAnchorElement>('article p > a').forEach((link) => {
+	document.querySelectorAll<HTMLAnchorElement>('.game-thoughts p > a').forEach((link) => {
 		if (!isAlone(link) || !parseYouTube(link.href)) return;
 		const text = link.textContent?.trim() ?? '';
 		replaceWithPlayer(link, link.href, /^(https?:|www\.)/.test(text) ? '' : text);

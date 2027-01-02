@@ -1,7 +1,7 @@
 ---
 import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro';
-import { Image } from 'astro:assets';
 import { getGamesByYear, OLDEST_YEAR, getBacklog, getFavourites, gameUrl } from '../../lib/games';
+import CoverArt from '../../components/CoverArt.astro';
 
 const years = await getGamesByYear();
 const backlog = await getBacklog();
@@ -16,15 +16,9 @@ const favourites = await getFavourites();
 		<div class="marquee not-content" style={`--duration: ${favourites.length * 4}s`}>
 			{[false, true].map((isCopy) => (
 				// The second, identical group makes the loop seamless
-				<div class:list={['game-covers', 'marquee-group', { copy: isCopy }]} aria-hidden={isCopy ? 'true' : undefined}>
+				<div class:list={['cover-row', 'marquee-group', { copy: isCopy }]} aria-hidden={isCopy ? 'true' : undefined}>
 					{favourites.map((game) => (
-						<a href={gameUrl(game)} title={game.data.title} tabindex={isCopy ? -1 : undefined} class={game.data.completion === '100%' ? 'full-completion' : undefined}>
-							{game.data.cover ? (
-								<Image src={game.data.cover} alt={game.data.title} width={360} loading="eager" />
-							) : (
-								<span class="no-cover">{game.data.title}</span>
-							)}
-						</a>
+						<CoverArt game={game} href={gameUrl(game)} tabindex={isCopy ? -1 : undefined} />
 					))}
 				</div>
 			))}
@@ -48,38 +42,24 @@ const favourites = await getFavourites();
 
 	<div class="years not-content">
 		{years.map(([year, games]) => (
-			<a class:list={['year', { wide: year === OLDEST_YEAR }]} href={`/games/${year}/`}>
+			<a class:list={['box', 'year', { wide: year === OLDEST_YEAR }]} href={`/games/${year}/`}>
 				<h2>{year === OLDEST_YEAR ? `${year} and Earlier` : year}</h2>
-				<div class="game-covers">
-					{games.map(({ data }) => (
-						<span class={data.completion === '100%' ? 'full-completion' : undefined}>
-							{data.cover ? (
-								<Image src={data.cover} alt={data.title} width={720} />
-							) : (
-								<span class="no-cover">{data.title}</span>
-							)}
-						</span>
-					))}
+				<div class="cover-row">
+					{games.map((game) => <CoverArt game={game} />)}
 				</div>
 			</a>
 		))}
 		{backlog.length > 0 && (
-		<section class="year wide">
+		<section class="box year wide">
 			<h2>Backlog</h2>
-			<div class="game-covers">
-				{backlog.map(({ data }) =>
-					data.cover ? (
-						<Image src={data.cover} alt={data.title} title={data.title} width={320} />
-					) : (
-						<span class="no-cover">{data.title}</span>
-					)
-				)}
+			<div class="cover-row">
+				{backlog.map((game) => <CoverArt game={game} />)}
 			</div>
 		</section>
 		)}
 	</div>
 
-	<footer>Capsule art sourced from <a href="https://www.igdb.com">IGDB.com</a></footer>
+	<p class="credit">Capsule art sourced from <a href="https://www.igdb.com">IGDB.com</a></p>
 </StarlightPage>
 
 <style>
@@ -93,54 +73,19 @@ const favourites = await getFavourites();
 		gap: 1rem;
 		align-items: start;
 	}
-	.year {
-		display: block;
-		padding: 1.25rem;
-		color: var(--sl-color-text);
-		text-decoration: none;
-		border: 2px solid var(--sl-color-gray-6);
-	}
-	.year:hover,
-	.year:focus-visible {
-		border-color: var(--sl-color-text-accent);
-	}
 	h2 {
 		margin-bottom: 0.5rem;
 		font-size: var(--sl-text-3xl);
 		color: var(--sl-color-white);
-		
 	}
-	.game-covers {
-		display: flex;
-		flex-wrap: wrap;
-		justify-content: center;
-		gap: 0.8rem;
-	}
-	.game-covers > :global(*) {
-		width: 7rem;
-		height: auto;
-		object-fit: cover;
-		border-radius: 2.5%;
-		border: 2px solid var(--sl-color-gray-5);
-	}
-	/* Favourites: larger covers, each one a link to its review */
-	.favourites .game-covers > a {
+	/* Favourites use larger covers */
+	.favourites :global(.cover-card) {
 		width: 8rem;
-		border: none;
-		color: var(--sl-color-text);
-		text-decoration: none;
 	}
-	.favourites .game-covers a > :global(*) {
-		width: 100%;
-		height: auto;
-		border-radius: 2.5%;
-		border: 2px solid var(--sl-color-gray-5);
-	}
-	.favourites .game-covers a > :global(img) {
-		display: block;
-	}
-	.favourites .game-covers a[href]:hover > :global(*) {
-		border-color: var(--sl-color-text-accent);
+	.credit {
+		text-align: center;
+		font-size: var(--sl-text-sm);
+		color: var(--sl-color-gray-3);
 	}
 	/* Favourites scroll sideways in an endless loop */
 	.marquee {
@@ -165,7 +110,7 @@ const favourites = await getFavourites();
 	.marquee:hover .marquee-group {
 		animation-play-state: paused;
 	}
-	/* Keyboard users, and anyone who prefers less motion, get an ordinary scrolling row */
+	/* Keyboard users, and anyone with motion switched off, get an ordinary scrolling row */
 	.marquee:has(:focus-visible) {
 		overflow-x: auto;
 	}
@@ -175,27 +120,14 @@ const favourites = await getFavourites();
 	.marquee:has(:focus-visible) .copy {
 		display: none;
 	}
-	@media (prefers-reduced-motion: reduce) {
-		.marquee {
-			overflow-x: auto;
-		}
-		.favourites .marquee-group {
-			animation: none;
-		}
-		.favourites .copy {
-			display: none;
-		}
+	:global(:root[data-motion='reduced']) .marquee {
+		overflow-x: auto;
 	}
-	.no-cover {
-		display: grid;
-		place-items: center;
-		padding: 0.5rem;
-		text-align: center;
-		background: var(--sl-color-gray-6);
-		aspect-ratio: 264 / 374;
+	:global(:root[data-motion='reduced']) .favourites .copy {
+		display: none;
 	}
 	.wide {
-	grid-column: 1 / -1;
+		grid-column: 1 / -1;
 	}
 	/* One column on narrow screens */
 	@media (max-width: 50rem) {

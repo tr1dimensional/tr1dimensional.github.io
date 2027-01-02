@@ -1,0 +1,31 @@
+/* ============================================================
+   THE PLACE TO CHANGE COLOURS AND FONTS
+   ============================================================ */
+
+:root {
+	--sl-font: 'IBM Plex Sans';                                  /* normal text */
+	--sl-font-mono: 'IBM Plex Mono', ui-monospace, Consolas, monospace; /* headings, menus, boxes */
+
+	--glow-rim: #e7c93f;   /* outline of 100% completed covers */
+	--glow-rgb: 255 190 0; /* rays around them (red green blue) */
+}
+
+/* Dark mode (the only one switched on at the moment) */
+:root[data-theme='dark'] {
+	--sl-color-bg: #121218;          /* page background */
+	--sl-color-bg-nav: #23262f;      /* header background */
+	--sl-color-text: #d6d8df;        /* normal text */
+	--sl-color-white: #ffffff;       /* headings */
+	--sl-color-text-accent: #d6dffa; /* links and highlights */
+}
+
+/* Light mode */
+:root[data-theme='light'] {
+	--sl-color-bg: #ffffff;
+	--sl-color-bg-nav: #f5f6f8;
+	--sl-color-text: #000000;
+	--sl-color-white: #000000;
+	--sl-color-text-accent: #3b4cca;
+	--glow-rim: #e6a800;
+	--glow-rgb: 214 140 0;
+}

@@ -25,8 +25,17 @@ export default defineConfig({
 				ThemeProvider: './src/components/ThemeProvider.astro',
 				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
-			customCss: ['@fontsource-variable/inter', '@fontsource-variable/space-grotesk', './src/styles/custom.css',
-				'./src/styles/effects.css', './src/styles/ascii.css'
+			customCss: [
+				'@fontsource/ibm-plex-sans/400.css',
+				'@fontsource/ibm-plex-sans/400-italic.css',
+				'@fontsource/ibm-plex-sans/700.css',
+				'@fontsource/ibm-plex-mono/400.css',
+				'@fontsource/ibm-plex-mono/700.css',
+				'./src/styles/theme.css', // colours and fonts
+				'./src/styles/base.css',
+				'./src/styles/boxes.css',
+				'./src/styles/covers.css',
+				'./src/styles/player.css',
 			],
 		}),
 	],

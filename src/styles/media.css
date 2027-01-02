@@ -1,0 +1,109 @@
+/* Collages, slideshows and videos inside reviews */
+.slideshow {
+	margin-block: 1.5rem;
+}
+.slideshow .slides {
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+}
+.slideshow figure {
+	flex: 0 0 100%;
+	margin: 0;
+	scroll-snap-align: start;
+}
+.slideshow img {
+	display: block;
+	width: 100%;
+	height: auto;
+	aspect-ratio: 16 / 9;
+	object-fit: contain;
+}
+.slideshow figcaption {
+	text-align: center;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+.slideshow .controls {
+	display: flex;
+	justify-content: center;
+	align-items: center;
+	gap: 1rem;
+	margin-top: 0.5rem;
+}
+.slideshow button {
+	padding: 0.25rem 0.9rem;
+	border: 1px solid var(--sl-color-gray-5);
+	background: transparent;
+	color: var(--sl-color-text);
+	cursor: pointer;
+}
+.collage {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	margin-block: 1.5rem;
+}
+.collage .row,
+.collage.feature {
+	display: flex;
+	flex-direction: row;
+	gap: 0.5rem;
+}
+.collage figure {
+	margin: 0;
+	min-width: 0;
+}
+.collage img {
+	display: block;
+	width: 100%;
+	height: auto;
+}
+.collage .stack {
+	display: flex;
+	flex-direction: column;
+	gap: 0.5rem;
+	min-width: 0;
+}
+.collage .big {
+	position: relative;
+}
+.collage .big img {
+	position: absolute;
+	inset: 0;
+	height: 100%;
+	object-fit: cover;
+}
+
+.captioned-collage {
+	margin: 1.5rem 0;
+}
+.captioned-collage .collage {
+	margin-block: 0;
+}
+.captioned-collage > figcaption,
+.video figcaption {
+	margin-top: 0.5rem;
+	text-align: center;
+	font-size: var(--sl-text-sm);
+	color: var(--sl-color-gray-3);
+}
+
+/* Video players. YouTube needs them to be at least 200px tall and wide */
+.video {
+	max-width: 45rem;
+	margin: 1.5rem auto;
+}
+.yt-player {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	min-height: 200px;
+	background: var(--sl-color-gray-6);
+}
+.yt-player iframe {
+	display: block;
+	width: 100%;
+	height: 100%;
+	border: 0;
+}

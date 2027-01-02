@@ -1,0 +1,68 @@
+/* Building blocks that any page can use
+   .box          a dashed, square-cornered box
+   .box-title    a title sitting on the box's top edge
+   .text-button  a plain monospace button
+   [data-ascii]  an ASCII background (see lib/ascii.ts) */
+
+.box {
+	--box-colour: var(--sl-color-gray-5);
+	position: relative;
+	min-width: 0;
+	margin: 0;
+	padding: 1.25rem;
+	border: 2px dashed var(--box-colour);
+}
+a.box {
+	display: block;
+	color: var(--sl-color-text);
+	text-decoration: none;
+}
+a.box:hover,
+a.box:focus-visible {
+	border-color: var(--sl-color-text-accent);
+}
+
+.box > .box-title {
+	position: absolute;
+	top: 0;
+	left: 0.75rem;
+	translate: 0 -50%;
+	margin: 0;
+	padding: 0 0.5rem;
+	background: var(--sl-color-bg);
+	color: var(--box-colour);
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-base);
+	font-weight: 400;
+	line-height: 1.2;
+}
+
+.text-button {
+	padding: 0.25rem 0.5rem;
+	border: 1px dashed var(--sl-color-gray-4);
+	background: transparent;
+	color: var(--sl-color-text);
+	font-family: var(--sl-font-mono);
+	font-size: var(--sl-text-sm);
+	text-align: left;
+	cursor: pointer;
+}
+.text-button:hover {
+	border-color: var(--sl-color-text-accent);
+	color: var(--sl-color-text-accent);
+}
+
+[data-ascii] {
+	position: relative;
+	isolation: isolate;
+}
+.ascii-canvas {
+	position: absolute;
+	top: 0;
+	left: 0;
+	z-index: -1;
+	max-width: none;
+	margin: 0;
+	pointer-events: none;
+	user-select: none;
+}
