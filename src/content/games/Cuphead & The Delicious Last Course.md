@@ -13,5 +13,7 @@ rating:
 order: 20
 thoughts?: false
 rank: 0
+track: https://music.youtube.com/watch?v=2clUY-OsCpY
+track_name: Floral Fury - Kristofer Maddigan
 ---
-[Thoughts to be added]
+![](images/Cuphead/CupheadCompletion.png)

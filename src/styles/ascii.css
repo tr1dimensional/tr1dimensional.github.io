@@ -1,0 +1,63 @@
+:root {
+	--ascii-font: 'Cascadia Mono', 'JetBrains Mono', ui-monospace, Consolas, Menlo, monospace;
+}
+
+h1,
+h2,
+h3,
+header nav a,
+.game-metadata,
+footer {
+	font-family: var(--ascii-font) !important;
+}
+
+/* Text-style markers around headings and links */
+h1#_top::before {
+	content: '> ';
+	color: var(--sl-color-gray-3);
+}
+h1#_top::after {
+	content: '_';
+	color: var(--sl-color-text-accent);
+}
+main h2::before {
+	content: '## ';
+	color: var(--sl-color-gray-3);
+}
+header nav a::before {
+	content: '[ ';
+}
+header nav a::after {
+	content: ' ]';
+}
+
+/* Dashed boxes with square corners */
+.year,
+.thoughts-panel,
+.game-covers,
+.game-covers > *,
+.favourite-track {
+	border-radius: 0 !important;
+}
+.year,
+.thoughts-panel {
+	border-style: dashed !important;
+}
+hr {
+	border: 0;
+	border-top: 2px dashed var(--sl-color-gray-5);
+}
+body footer {
+	border-top-style: dashed;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+	h1#_top::after {
+		animation: cursor-blink 1.1s steps(1) infinite;
+	}
+}
+@keyframes cursor-blink {
+	50% {
+		opacity: 0;
+	}
+}

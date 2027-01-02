@@ -13,6 +13,8 @@ rating:
 order: 1
 thoughts?: true
 rank: 1.1
+track: https://youtu.be/QHjX-ikqgNQ?t=1415
+track_name: Sea of Sorrow - Christopher Larkin
 ---
 > [!collage] big-left
 > ![](images/Hollow%20Knight%20Silksong/DrownedDepths.jpg)

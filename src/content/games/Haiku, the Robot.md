@@ -13,5 +13,6 @@ rating:
 order: 90
 thoughts?: false
 rank: 0
+track:
 ---
-[Thoughts to be added]
+![](images/Haiku,%20the%20Robot/HaikuTheRobotCompletion.png)

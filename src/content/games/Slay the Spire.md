@@ -13,5 +13,7 @@ rating:
 order: 30
 thoughts?: false
 rank: 0
+track: https://music.youtube.com/watch?v=0nikQR7rZig
+track_name: The Heart
 ---
-[Thoughts to be added]
+![](images/Slay%20the%20Spire/SlayTheSpireCompletion.png)

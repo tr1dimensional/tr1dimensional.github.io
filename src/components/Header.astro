@@ -24,8 +24,9 @@ const links = [{ href: '/games/', label: 'Video Game Log' },
 		</nav>
 	</div>
 	<div class="group">
-		<Search />
-		<span class="sep theme-sep" aria-hidden="true">|</span>
+		<div transition:persist="search">
+			<Search />
+		</div>
 		<ThemeSelect />
 	</div>
 </div>
@@ -82,3 +83,5 @@ const links = [{ href: '/games/', label: 'Video Game Log' },
 		}
 	}
 </style>
+
+ 

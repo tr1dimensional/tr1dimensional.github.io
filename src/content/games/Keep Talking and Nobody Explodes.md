@@ -13,5 +13,6 @@ rating:
 order: 100
 thoughts?: false
 rank: 0
+track:
 ---
-[Thoughts to be added]
+![](images/Keep%20Talking%20and%20Nobody%20Explodes/KTANECompletion.png)

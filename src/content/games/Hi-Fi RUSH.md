@@ -13,5 +13,7 @@ rating:
 order: 1
 thoughts?: false
 rank: 1
+track: https://music.youtube.com/watch?v=ZENxrHmEhsI
+track_name: The Beacon - The Glass Pyramids
 ---
-[Thoughts to be added]
+![](images/Hi-Fi%20RUSH/HiFiRUSHCompletion.png)

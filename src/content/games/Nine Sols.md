@@ -13,5 +13,7 @@ rating:
 order: 30
 thoughts?: false
 rank: 0
+track: https://music.youtube.com/watch?v=K_nsU4ATbNM
+track_name: The Path for Us All (Yi's Theme) (feat. 劉士瑜, Taipei Male Choir & Im Baek Hun)
 ---
-[Thoughts to be added]
+![](images/Nine%20Sols/NineSolsCompletion.png)

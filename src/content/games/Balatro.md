@@ -14,5 +14,6 @@ order: 15
 finished: 2025
 thoughts?: false
 rank: 0
+track:
 ---
-[Thoughts to be added]
+![](images/Balatro/BalatroCompletion.png)

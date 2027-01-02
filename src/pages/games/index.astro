@@ -12,6 +12,7 @@ const favourites = await getFavourites();
 	{favourites.length > 0 && (
 	<section class="favourites">
 		<h2>Personal Favourites</h2>
+		<hr>
 		<div class="marquee not-content" style={`--duration: ${favourites.length * 4}s`}>
 			{[false, true].map((isCopy) => (
 				// The second, identical group makes the loop seamless
@@ -116,7 +117,7 @@ const favourites = await getFavourites();
 		gap: 0.8rem;
 	}
 	.game-covers > :global(*) {
-		width: 6.5rem;
+		width: 7rem;
 		height: auto;
 		object-fit: cover;
 		border-radius: 2.5%;
@@ -124,7 +125,7 @@ const favourites = await getFavourites();
 	}
 	/* Favourites: larger covers, each one a link to its review */
 	.favourites .game-covers > a {
-		width: 7.5rem;
+		width: 8rem;
 		border: none;
 		color: var(--sl-color-text);
 		text-decoration: none;

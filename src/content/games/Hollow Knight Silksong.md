@@ -3,7 +3,7 @@ title: "Hollow Knight: Silksong"
 developer:
   - Team Cherry
 released: 2025
-completion:
+completion: 100%
 started: 2025-09-04
 cover: ./images/hollow-knight-silksong.jpg
 platform: Steam
@@ -13,9 +13,11 @@ publisher:
 order: 1
 thoughts?: true
 rank: 1
+track: https://music.youtube.com/watch?v=r3xH452qTYo
+track_name: Choral Chambers - Christopher Larkin
 ---
 After years of anticipation, waiting, and probably delusion, it released - Hollow Knight: Silksong. Easily the game I've been most excited to play ever. The sequel to [Hollow Knight](Hollow%20Knight.md). And it was everything I wanted and more.
-> [!collage] big-left
+> [!collage] big-left | Silksong!
 > ![Poor Pilby...](images/Hollow%20Knight%20Silksong/Pilby.jpg)
 > ![](images/Hollow%20Knight%20Silksong/Fleas.jpg)
 > ![](images/Hollow%20Knight%20Silksong/Lace2.jpg)
@@ -155,3 +157,5 @@ All in all, Hollow Knight: Silksong is a game that I'll be returning to constant
 > [!collage]
 > ![Very satisfying.](images/Hollow%20Knight%20Silksong/SteelSoul2.jpg)
 > ![Thank you Team Cherry!](images/Hollow%20Knight%20Silksong/SteelSoul1.jpg)
+
+![](images/Hollow%20Knight%20Silksong/SilksongCompletion.png)

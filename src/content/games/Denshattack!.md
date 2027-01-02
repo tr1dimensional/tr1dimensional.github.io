@@ -14,5 +14,7 @@ rating:
 order: 15
 thoughts?: false
 rank: 1
+track: https://music.youtube.com/watch?v=HYpPqvAHKjY
+track_name: Densha ni notte ne! ~電車に乗ってね!~ - Tee Lopes
 ---
-[Thoughts to be added]
+![](images/Denshattack!/DenshattackCompletion.png)

@@ -13,5 +13,7 @@ rating:
 order: 35
 thoughts?: false
 rank: 0
+track: https://music.youtube.com/watch?v=mBfNWEkN3Vg
+track_name: Get Ready, Everyone! (Battle Theme) - Studio Thumpy Puppy
 ---
-[Thoughts to be added]
+![](images/In%20Stars%20And%20Time/InStarsAndTimeCompletion.png)

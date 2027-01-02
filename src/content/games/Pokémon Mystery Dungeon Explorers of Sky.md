@@ -13,5 +13,6 @@ rating:
 order: 0
 thoughts?: false
 rank: 1
+track:
 ---
 Started a PMD marathon after seeing Shenpai's pokethon with Fyrus. Plan to play Rescue Team, GTI then finally Super.

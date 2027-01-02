@@ -14,5 +14,7 @@ rating:
 order: 50
 thoughts?: false
 rank: 0
+track: https://music.youtube.com/watch?v=HtEELhx65c8
+track_name: Sunbringer - Paul Zimmermann
 ---
-[Thoughts to be added]
+![](images/Wildfrost/WildfrostCompletion.png)

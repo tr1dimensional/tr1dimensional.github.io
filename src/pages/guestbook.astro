@@ -13,7 +13,10 @@ const formatDate = (date: Date) =>
 ---
 
 <StarlightPage frontmatter={{ title: 'Guestbook' }}>
-	<p>Thanks for visiting. Leave a message if you like.</p>
+	<p>Heya! Thank you for dropping by. Feel free to pass a message down below, whether to just leave a marker of your visit, or to
+		discuss anything else. I'd especially like to know if I've helped to influence you to get a game due to my log, or if you'd
+		like to leave me a recommendation for what I should play next!
+	</p>
 
 	<form id="guestbook-form" class="not-content" action={SCRIPT_URL} method="post">
 		<label>
@@ -54,28 +57,31 @@ const formatDate = (date: Date) =>
 </StarlightPage>
 
 <script>
-	const form = document.querySelector<HTMLFormElement>('#guestbook-form')!;
-	const button = form.querySelector('button')!;
-	const status = form.querySelector('.status')!;
+	document.addEventListener('astro:page-load', () => {
+		const form = document.querySelector<HTMLFormElement>('#guestbook-form');
+		if (!form) return;
+		const button = form.querySelector('button')!;
+		const status = form.querySelector('.status')!;
 
-	form.addEventListener('submit', async (event) => {
-		event.preventDefault();
-		button.disabled = true;
-		status.textContent = 'Sending...';
+		form.addEventListener('submit', async (event) => {
+			event.preventDefault();
+			button.disabled = true;
+			status.textContent = 'Sending...';
 
-		try {
-			const body = new URLSearchParams();
-			new FormData(form).forEach((value, key) => body.append(key, String(value)));
-			const response = await fetch(form.action, { method: 'POST', body });
-			const result = await response.json();
-			if (!result.ok) throw new Error('Rejected');
-			form.reset();
-			status.textContent = 'Thanks! Your message will appear once approved.';
-		} catch {
-			status.textContent = 'Sorry, that did not send. Please try again later.';
-		} finally {
-			button.disabled = false;
-		}
+			try {
+				const body = new URLSearchParams();
+				new FormData(form).forEach((value, key) => body.append(key, String(value)));
+				const response = await fetch(form.action, { method: 'POST', body });
+				const result = await response.json();
+				if (!result.ok) throw new Error('Rejected');
+				form.reset();
+				status.textContent = 'Thanks! Your message will appear once approved.';
+			} catch {
+				status.textContent = 'Sorry, that did not send. Please try again later.';
+			} finally {
+				button.disabled = false;
+			}
+		});
 	});
 </script>
 

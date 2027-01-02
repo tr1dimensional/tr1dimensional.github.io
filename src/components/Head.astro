@@ -1,0 +1,13 @@
+---
+// Starlight's normal <head>, plus page transitions
+import Default from '@astrojs/starlight/components/Head.astro';
+import { ClientRouter } from 'astro:transitions';
+---
+
+<Default />
+<ClientRouter fallback="swap" />
+
+<script>
+	import '../lib/wipe';
+	import '../lib/musicDrawer';
+</script>

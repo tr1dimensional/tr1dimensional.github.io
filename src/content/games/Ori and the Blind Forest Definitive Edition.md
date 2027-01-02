@@ -13,5 +13,7 @@ rating:
 order: 1
 thoughts?: false
 rank: 1
+track: https://music.youtube.com/watch?v=DcuEVjS6urk
+track_name: Restoring the Light, Facing the Dark - Gareth Coker
 ---
-[Thoughts to be added]
+![](images/Ori%20and%20the%20Blind%20Forest%20Definitive%20Edition/OriBFCompletion.png)

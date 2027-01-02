@@ -13,5 +13,7 @@ rating:
 order: 10
 thoughts?: false
 rank: 1
+track: https://music.youtube.com/watch?v=kjiYUgx74rU
+track_name: Olympus Aflame - Darren Korb
 ---
-[Thoughts to be added]
+![](images/Hades%20II/HadesIICompletion.png)

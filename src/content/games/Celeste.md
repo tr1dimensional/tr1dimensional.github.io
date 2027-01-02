@@ -14,5 +14,7 @@ rating:
 order: 20
 thoughts?: false
 rank: 0
+track: https://music.youtube.com/watch?v=VXIqXaX1blY
+track_name: Farewell
 ---
-[Thoughts to be added]
+![](images/Celeste/CelesteCompletion.png)

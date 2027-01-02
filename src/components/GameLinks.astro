@@ -19,14 +19,19 @@ for (const game of await getBacklog()) {
 <div id="game-links" data-links={JSON.stringify(links)} hidden></div>
 
 <script>
-	const links = JSON.parse(document.getElementById('game-links')!.dataset.links!);
+	// Runs on first load and again after every page change
+	document.addEventListener('astro:page-load', () => {
+		const data = document.getElementById('game-links');
+		if (!data) return;
+		const links = JSON.parse(data.dataset.links!);
 
-	document.querySelectorAll<HTMLAnchorElement>('article a[href]').forEach((link) => {
-		const href = link.getAttribute('href')!;
-		// Leave links to other websites alone
-		if (/^[a-z]+:/i.test(href)) return;
+		document.querySelectorAll<HTMLAnchorElement>('article a[href]').forEach((link) => {
+			const href = link.getAttribute('href')!;
+			// Leave links to other websites alone
+			if (/^[a-z]+:/i.test(href)) return;
 
-		const file = decodeURIComponent(href.split('#')[0]).split('/').pop()!.toLowerCase();
-		if (links[file]) link.href = links[file];
+			const file = decodeURIComponent(href.split('#')[0]).split('/').pop()!.toLowerCase();
+			if (links[file]) link.href = links[file];
+		});
 	});
 </script>

@@ -13,5 +13,7 @@ rating:
 order: 30
 thoughts?: false
 rank: 1
+track: https://music.youtube.com/watch?v=Yco-B4BSaj4
+track_name: Good Riddance (feat. Ashley Barrett) - Darren Korb
 ---
-[Thoughts to be added]
+![](images/Hades/HadesCompletion.png)

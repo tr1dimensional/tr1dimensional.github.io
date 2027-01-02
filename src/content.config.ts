@@ -20,6 +20,9 @@ const games = defineCollection({
 			rating: z.number().nullish(),
 			rank: z.number().nullish(),
 			cover: image().nullish(),
+			track: z.url({ protocol: /^https?$/ }).nullish(),
+			track_name: z.string().nullish(),
+
 		})
 		.refine((data) => data.completion === 'backlog' || data.started, {
 			message: 'Add a started date, or set completion to backlog',

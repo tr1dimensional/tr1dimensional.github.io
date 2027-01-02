@@ -13,5 +13,9 @@ rating:
 order: 30
 thoughts?: false
 rank: 0
+track: https://music.youtube.com/watch?v=tQy07LeI0iQ
+track_name: Close to me - Saberpulse
 ---
-[Thoughts to be added]
+**Fun Fact:** This was the very first game I got in my Steam account, and hence the first game I achieved full completion for.
+
+![](images/Just%20Shapes%20&%20Beats/JustShapes&BeatsCompletion.png)

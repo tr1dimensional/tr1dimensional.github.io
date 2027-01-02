@@ -1,53 +1,102 @@
 ---
-// Tints only the review panel with the selected cover's colours
+// Draws a background of coloured ASCII characters behind the selected review
 ---
 
 <script>
 	import { watchCoverColours } from '../lib/coverColours';
-	watchCoverColours();
+
+	// How visible the characters are: 0 to 1
+	const STRENGTH = 0.30;
+	// From faintest to densest
+	const RAMP = ['.', '·', ':', '-', '=', '+', '*', '#', '/', 'x', '•'];
+
+	// A repeatable "random" number for each character position
+	const noise = (x: number, y: number) => {
+		const value = Math.sin(x * 12.9898 + y * 78.233) * 43758.5453;
+		return value - Math.floor(value);
+	};
+
+	document.addEventListener('astro:page-load', () => {
+		const panel = document.querySelector<HTMLElement>('.thoughts-panel');
+		if (!panel) return;
+
+		// A canvas is a picture, so its characters can't be selected or clicked
+		const canvas = document.createElement('canvas');
+		canvas.className = 'ascii-wash';
+		canvas.setAttribute('aria-hidden', 'true');
+		panel.prepend(canvas);
+		const context = canvas.getContext('2d')!;
+		let colours: string[] = [];
+
+		const draw = () => {
+			const width = panel.clientWidth;
+			const height = Math.min(panel.clientHeight, 12000);
+			canvas.width = width;
+			canvas.height = height;
+			canvas.style.height = `${height}px`;
+			if (!colours.length || colours[0] === 'transparent') return;
+
+			context.font = '13px ui-monospace, Consolas, monospace';
+			context.textAlign = 'center';
+			context.textBaseline = 'middle';
+
+			for (let row = 0, y = 8; y < height; row++, y += 16) {
+				for (let column = 0, x = 6; x < width; column++, x += 11) {
+					// Dense in the top corners, thinning out further down
+					const left = 1 - Math.hypot(x / width, y / 520);
+					const right = 1 - Math.hypot((width - x) / (width * 0.8), y / 420);
+					const density = Math.max(left, right, 0.12);
+					const random = noise(column, row);
+					if (random > density + 0.25) continue;
+
+					const level = Math.floor((density * 0.85 + random * 0.15) * RAMP.length);
+					context.fillStyle = colours[left >= right ? 0 : 1];
+					context.globalAlpha = STRENGTH * (0.55 + 0.45 * density);
+					context.fillText(RAMP[Math.min(level, RAMP.length - 1)], x, y);
+				}
+			}
+		};
+
+		const leaving = new AbortController();
+		const resizing = new ResizeObserver(draw);
+		document.addEventListener(
+			'covercolours',
+			(event) => {
+				colours = (event as CustomEvent<string[]>).detail;
+				draw();
+				canvas.animate([{ opacity: 0 }, { opacity: 1 }], 500);
+			},
+			{ signal: leaving.signal },
+		);
+		document.addEventListener(
+			'astro:before-swap',
+			() => {
+				leaving.abort();
+				resizing.disconnect();
+			},
+			{ once: true },
+		);
+		resizing.observe(panel);
+		watchCoverColours();
+	});
 </script>
 
 <style is:global>
-	@property --cover-1 {
-		syntax: '<color>';
-		inherits: true;
-		initial-value: transparent;
-	}
-	@property --cover-2 {
-		syntax: '<color>';
-		inherits: true;
-		initial-value: transparent;
-	}
-
-	/* How strong the tint is. Raise for more colour, lower for less */
-	:root {
-		--wash-strength: 15%; /* colour at the top */
-		--wash-tail: 0%; /* colour that carries on down the whole review */
-	}
-	:root[data-theme='light'] {
-		--wash-strength: 10%;
-		--wash-tail: 0%;
-	}
-
-	/* Stronger colour at the top, settling into a faint tint all the way down */
+	/* Keeps the characters behind the text */
 	body .game-layout .thoughts-panel {
-		background:
-			radial-gradient(60rem 70rem at 0% 0%, color-mix(in srgb, var(--cover-1) var(--wash-strength), transparent), transparent),
-			radial-gradient(50rem 60rem at 100% 0%, color-mix(in srgb, var(--cover-2) var(--wash-strength), transparent), transparent),
-			linear-gradient(
-				to bottom,
-				color-mix(in srgb, var(--cover-1) var(--wash-tail), transparent),
-				color-mix(in srgb, var(--cover-2) var(--wash-tail), transparent)
-			);
-		border-color: color-mix(in srgb, var(--cover-1) 40%, var(--sl-color-gray-6));
-		transition:
-			--cover-1 0.6s ease,
-			--cover-2 0.6s ease;
+		isolation: isolate;
+		border-color: color-mix(in srgb, var(--cover-1, transparent) 45%, var(--sl-color-gray-6));
 	}
 
-	@media (prefers-reduced-motion: reduce) {
-		body .game-layout .thoughts-panel {
-			transition: none;
-		}
+	.thoughts-panel .ascii-wash {
+		position: absolute;
+		top: 0;
+		left: 0;
+		z-index: -2;
+		width: 100%;
+		max-width: none;
+		margin: 0;
+		pointer-events: none;
+		user-select: none;
 	}
 </style>

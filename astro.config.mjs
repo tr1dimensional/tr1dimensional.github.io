@@ -18,12 +18,16 @@ export default defineConfig({
 			tableOfContents: false,
 			// Removes the left sidebar
 			routeMiddleware: './src/routeData.ts',
-			// Replaces the standard header with our own
 			components: {
 				Header: './src/components/Header.astro',
 				Footer: './src/components/Footer.astro',
+				Head: './src/components/Head.astro',
+				ThemeProvider: './src/components/ThemeProvider.astro',
+				ThemeSelect: './src/components/ThemeSelect.astro',
 			},
-			customCss: ['@fontsource-variable/inter', '@fontsource-variable/space-grotesk', './src/styles/custom.css'],
+			customCss: ['@fontsource-variable/inter', '@fontsource-variable/space-grotesk', './src/styles/custom.css',
+				'./src/styles/effects.css', './src/styles/ascii.css'
+			],
 		}),
 	],
 });

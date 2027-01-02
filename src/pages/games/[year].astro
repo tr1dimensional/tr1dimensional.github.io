@@ -85,6 +85,17 @@ const completionLabels = {
                             ].filter(Boolean).map((item) => <li>{item}</li>)}
                         </ul>
                     </header>
+                    {data.track && (
+                        <button
+                            type="button"
+                            class="track-button not-content"
+                            data-track={data.track}
+                            data-track_name={data.track_name}
+                            data-title={data.title}
+                        >
+                            [ Personal Favourite Track from {data.title}: <u><b>♫ {data.track_name} ♫</b></u> (click me!)]
+                        </button>
+                    )}
                     <Content />
                 </article>
             ))}
@@ -98,6 +109,15 @@ const completionLabels = {
 
 
 <script>
+  // Runs on first load and again after every page change
+  document.addEventListener('astro:page-load', () => {
+    if (!document.querySelector('.game-layout')) return;
+    
+
+    // Removes this page's window listeners when you leave it
+    const leaving = new AbortController();
+    document.addEventListener('astro:before-swap', () => leaving.abort(), { once: true });
+
     // Retrieve the sidebar, game covers and review articles
     const sidebar = document.querySelector<HTMLElement>('.game-sidebar');
     const reviews = document.querySelectorAll<HTMLElement>('.game-thoughts');
@@ -159,7 +179,7 @@ const completionLabels = {
     }
 
     fitCovers();
-    window.addEventListener('resize', fitCovers);
+    window.addEventListener('resize', fitCovers, { signal: leaving.signal });
     document.fonts.ready.then(fitCovers);
 
     // Return the main webpage to the top
@@ -271,7 +291,8 @@ const completionLabels = {
         if (!id) return;
 
         // Update the URL without reloading the page
-        history.pushState(null, '', `#${encodeURIComponent(id)}`);
+        // Keeping history.state lets the Back button work with page transitions
+        history.pushState(history.state, '', `#${encodeURIComponent(id)}`);
 
         // Display the selected review
         selectReview(id);
@@ -294,7 +315,7 @@ const completionLabels = {
 
         // Return the main webpage to the top
         scrollPageToTop();
-    });
+    }, { signal: leaving.signal });
 
     // Display the requested review when opening a direct link.
     // Otherwise, display the first game by default.
@@ -309,6 +330,7 @@ const completionLabels = {
     } else if (reviews.length > 0) {
         selectReview(reviews[0].id, false);
     }
+  });
 </script>
 
 
